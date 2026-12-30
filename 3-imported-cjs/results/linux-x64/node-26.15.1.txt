@@ -1,0 +1,12 @@
+# Runtime: Node.js v26.15.1 (V8 14.6.202.34-node.59)
+# Date:    2026-12-31
+# OS:      Linux 7.4.0-6-cachyos
+# Arch:    x86_64
+# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (locked 1000 MHz, pinned to core 2)
+# Command: node benchmark.cjs
+
+## Benchmarking mulwide (Imported constant, CJS)
+
+Best:     11.85 ns/iter (84.38 M iter/s)
+Median:   12.06 ns/iter (82.91 M iter/s)
+Checksum: f04cd0ad

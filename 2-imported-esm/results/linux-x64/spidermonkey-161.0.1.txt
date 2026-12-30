@@ -1,0 +1,23 @@
+# Runtime: SpiderMonkey 161.0.1 (jsvu)
+# Date:    2026-12-31
+# OS:      Linux 7.4.0-6-cachyos
+# Arch:    x86_64
+# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (locked 1000 MHz, pinned to core 2)
+# Command: spidermonkey-161.0.1 --module benchmark.mjs
+
+# --- Default flags (mulwide not inlined into runRound) ---
+
+## Benchmarking mulwide (Imported constant, ESM)
+
+Best:     65.69 ns/iter (15.22 M iter/s)
+Median:   68.53 ns/iter (14.59 M iter/s)
+Checksum: f04cd0ad
+
+# --- With --small-function-length=300 (mulwide inlined into runRound) ---
+# Command: spidermonkey-161.0.1 --small-function-length=300 --module benchmark.mjs
+
+## Benchmarking mulwide (Imported constant, ESM)
+
+Best:     48.87 ns/iter (20.46 M iter/s)
+Median:   50.17 ns/iter (19.93 M iter/s)
+Checksum: f04cd0ad

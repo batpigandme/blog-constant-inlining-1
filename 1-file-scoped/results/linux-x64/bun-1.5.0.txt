@@ -1,0 +1,12 @@
+# Runtime: Bun 1.5.0
+# Date:    2026-12-31
+# OS:      Linux 7.4.0-6-cachyos
+# Arch:    x86_64
+# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (locked 1000 MHz, pinned to core 2)
+# Command: bun benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     12.35 ns/iter (80.98 M iter/s)
+Median:   12.92 ns/iter (77.39 M iter/s)
+Checksum: f04cd0ad

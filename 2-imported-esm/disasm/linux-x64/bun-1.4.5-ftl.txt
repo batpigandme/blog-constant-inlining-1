@@ -1,0 +1,1810 @@
+# Runtime: Bun 1.4.5 (JavaScriptCore FTL)
+# Date:    2026-12-31
+# OS:      Linux 7.4.0-6-cachyos
+# Arch:    x86_64
+# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (unpinned (disassembly only))
+# Command: BUN_JSC_dumpFTLDisassembly=true bun x bun@1.4.5 benchmark.mjs
+
+## Benchmarking mulwide (Imported constant, ESM)
+
+Graph just before FTL lowering:
+
+       65: DFG for mulwide#DvJRxU:[0x37730ff88e0->0x37730ff8640->0x37730fc6080, DFGFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]:
+       65:   Fixpoint state: FixpointConverged; Form: SSA; Unification state: GloballyUnified; Ref count state: ExactRefCount
+       65:   Argument formats for entrypoint index: 0 : FlushedJSValue, FlushedJSValue, FlushedJSValue, FlushedCell
+
+     0 65: Block #0 (bc#0): (OSR target)
+     0 65:   Execution count: 1.000000
+     0 65:   Predecessors:
+     0 65:   Successors:
+     0 65:   Dominated by: #0
+     0 65:   Dominates: #0
+     0 65:   Dominance Frontier: 
+     0 65:   Iterated Dominance Frontier: 
+     0 65:   Backwards dominates by: #root #0
+     0 65:   Backwards dominates: #0
+     0 65:   Control equivalent to: #0
+     0 65:   States: StructuresAreWatched
+     0 65:   Live: 
+     0 65:   Values: 
+  0  0 65:    D@1:< 5:->	Int52Constant(Int52|PureInt, BoolInt32, Int32: 0, bc#0, ExitValid)
+  1  0 65:    D@0:< 35:->	JSConstant(JS|PureInt, Other, Undefined, bc#0, ExitValid)
+  2  0 65:   D@41:< 2:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 0, bc#0, ExitValid)
+  3  0 65:  D@170:< 3:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+  4  0 65:   D@16:< 1:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, bc#0, ExitValid)
+  5  0 65:  D@186:< 1:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, Weak:Object: 0x37730fb3080 with butterfly (nil) (Structure %C3:Function), StructureID: 11606624, bc#0, ExitValid)
+  6  0 65:  D@179:< 1:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730fd4300 with butterfly 0x37730fc8dc8(base=0x37730fc8bc0) (Structure %B3:Math), StructureID: 11629056, bc#0, ExitValid)
+  7  0 65:   D@71:< 3:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, NonBoolInt32, Int32: 65535, bc#0, ExitValid)
+  8  0 65:   D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+  9  0 65:  D@182:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+ 10  0 65:  D@154:<!0:->	InitializeEntrypointArguments(MustGen, W:SideState, ClobbersExit, bc#0, ExitValid)
+ 11  0 65:  D@157:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+ 12  0 65:  D@119:< 3:->	GetStack(JS|PureInt, NonBoolInt32, arg1, machine:arg1, FlushedJSValue, R:Stack(arg1), bc#0, ExitValid)
+ 13  0 65:  D@176:< 3:->	GetStack(JS|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedJSValue, R:Stack(arg2), bc#0, ExitValid)
+ 14  0 65:   D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+ 15  0 65:   D@39:<!0:->	AssertNotEmpty(Check:Untyped:D@40, MustGen, W:SideState, Exits, bc#0, ExitValid)
+ 16  0 65:   D@53:<!0:->	CheckStructure(Cell:D@40, MustGen, [%Dw:Uint32Array], R:JSCell_structureID, Exits, bc#0, ExitValid)
+ 17  0 65:  D@188:<!0:->	KillStack(MustGen, loc0, W:Stack(loc0), ClobbersExit, bc#0, ExitValid)
+ 18  0 65:    D@5:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc0, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 19  0 65:  D@190:<!0:->	KillStack(MustGen, loc1, W:Stack(loc1), ClobbersExit, bc#0, ExitInvalid)
+ 20  0 65:    D@7:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc1, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 21  0 65:  D@192:<!0:->	KillStack(MustGen, loc2, W:Stack(loc2), ClobbersExit, bc#0, ExitInvalid)
+ 22  0 65:    D@9:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc2, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 23  0 65:  D@122:<!0:->	KillStack(MustGen, loc3, W:Stack(loc3), ClobbersExit, bc#0, ExitInvalid)
+ 24  0 65:   D@11:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc3, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 25  0 65:  D@126:<!0:->	KillStack(MustGen, loc4, W:Stack(loc4), ClobbersExit, bc#0, ExitInvalid)
+ 26  0 65:   D@13:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc4, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 27  0 65:  D@195:<!0:->	KillStack(MustGen, loc4, W:Stack(loc4), ClobbersExit, bc#0, ExitInvalid)
+ 28  0 65:   D@17:<!0:->	MovHint(Check:Untyped:Kill:D@16, MustGen, loc4, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 29  0 65:   D@18:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+ 30  0 65:   D@19:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#0, ExitValid)
+ 31  0 65:  D@194:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#1, ExitValid)
+ 32  0 65:   D@22:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc5, W:SideState, ClobbersExit, bc#1, ExitInvalid)
+ 33  0 65:   D@58:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#4, ExitValid)
+ 34  0 65:   D@24:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc6, W:SideState, ClobbersExit, bc#4, ExitInvalid)
+ 35  0 65:   D@62:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#7, ExitValid)
+ 36  0 65:   D@26:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc7, W:SideState, ClobbersExit, bc#7, ExitInvalid)
+ 37  0 65:  D@185:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#10, ExitValid)
+ 38  0 65:   D@28:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc8, W:SideState, ClobbersExit, bc#10, ExitInvalid)
+ 39  0 65:  D@184:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#13, ExitValid)
+ 40  0 65:   D@30:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc9, W:SideState, ClobbersExit, bc#13, ExitInvalid)
+ 41  0 65:  D@180:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#16, ExitValid)
+ 42  0 65:   D@32:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc10, W:SideState, ClobbersExit, bc#16, ExitInvalid)
+ 43  0 65:  D@178:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#19, ExitValid)
+ 44  0 65:   D@34:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc11, W:SideState, ClobbersExit, bc#19, ExitInvalid)
+ 45  0 65:  D@177:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#22, ExitValid)
+ 46  0 65:   D@36:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc12, W:SideState, ClobbersExit, bc#22, ExitInvalid)
+ 47  0 65:  D@175:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#25, ExitValid)
+ 48  0 65:   D@38:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc13, W:SideState, ClobbersExit, bc#25, ExitInvalid)
+ 49  0 65:   D@50:<!0:->	Check(Check:Int32:D@119, MustGen, Exits, bc#28, ExitValid)
+ 50  0 65:  D@134:<!0:->	KillStack(MustGen, arg1, W:Stack(arg1), ClobbersExit, bc#28, ExitInvalid)
+ 51  0 65:   D@43:<!0:->	MovHint(Check:Untyped:D@119, MustGen, arg1, W:SideState, ClobbersExit, bc#28, ExitInvalid)
+ 52  0 65:   D@46:< 2:->	UInt32ToNumber(Int32:Kill:D@119, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#32, ExitValid)
+ 53  0 65:  D@161:<!0:->	KillStack(MustGen, arg1, W:Stack(arg1), ClobbersExit, bc#32, ExitValid)
+ 54  0 65:   D@47:<!0:->	MovHint(Int52Rep:D@46<Int52>, MustGen, arg1, W:SideState, ClobbersExit, bc#32, ExitInvalid)
+ 55  0 65:   D@49:<!0:->	Check(Check:Int32:D@176, MustGen, Exits, bc#36, ExitValid)
+ 56  0 65:   D@44:<!0:->	KillStack(MustGen, arg2, W:Stack(arg2), ClobbersExit, bc#36, ExitInvalid)
+ 57  0 65:   D@52:<!0:->	MovHint(Check:Untyped:D@176, MustGen, arg2, W:SideState, ClobbersExit, bc#36, ExitInvalid)
+ 58  0 65:   D@55:< 2:->	UInt32ToNumber(Int32:Kill:D@176, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#40, ExitValid)
+ 59  0 65:   D@91:<!0:->	KillStack(MustGen, arg2, W:Stack(arg2), ClobbersExit, bc#40, ExitValid)
+ 60  0 65:   D@56:<!0:->	MovHint(Int52Rep:D@55<Int52>, MustGen, arg2, W:SideState, ClobbersExit, bc#40, ExitInvalid)
+ 61  0 65:  D@151:< 3:->	ValueToInt32(Int52Rep:Kill:D@46<Int52>, Int32|PureInt|UseAsInt, Int32, bc#44, ExitValid)
+ 62  0 65:   D@60:< 2:->	ArithBitURShift(KnownInt32:D@151, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#44, ExitValid)
+ 63  0 65:  D@147:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#44, ExitInvalid)
+ 64  0 65:   D@61:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc5, W:SideState, ClobbersExit, bc#44, ExitInvalid)
+ 65  0 65:  D@144:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#48, ExitValid)
+ 66  0 65:   D@64:<!0:->	MovHint(Check:Untyped:D@60, MustGen, loc5, W:SideState, ClobbersExit, bc#48, ExitInvalid)
+ 67  0 65:  D@131:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#52, ExitValid)
+ 68  0 65:   D@68:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#52, ExitInvalid)
+ 69  0 65:  D@128:<!0:->	KillStack(MustGen, loc15, W:Stack(loc15), ClobbersExit, bc#59, ExitValid)
+ 70  0 65:   D@72:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc15, W:SideState, ClobbersExit, bc#59, ExitInvalid)
+ 71  0 65:   D@75:< 3:->	ArithBitAnd(KnownInt32:D@151, Int32:D@71, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#71, ExitValid)
+ 72  0 65:  D@127:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#71, ExitInvalid)
+ 73  0 65:   D@76:<!0:->	MovHint(Check:Untyped:D@75, MustGen, loc6, W:SideState, ClobbersExit, bc#71, ExitInvalid)
+ 74  0 65:  D@146:< 3:->	ValueToInt32(Int52Rep:Kill:D@55<Int52>, Int32|PureInt|UseAsInt, Int32, bc#77, ExitValid)
+ 75  0 65:   D@78:< 3:->	ArithBitURShift(KnownInt32:D@146, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#77, ExitValid)
+ 76  0 65:  D@124:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#77, ExitInvalid)
+ 77  0 65:   D@79:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc7, W:SideState, ClobbersExit, bc#77, ExitInvalid)
+ 78  0 65:  D@123:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#81, ExitValid)
+ 79  0 65:   D@82:<!0:->	MovHint(Check:Untyped:D@78, MustGen, loc7, W:SideState, ClobbersExit, bc#81, ExitInvalid)
+ 80  0 65:  D@120:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#85, ExitValid)
+ 81  0 65:   D@86:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#85, ExitInvalid)
+ 82  0 65:  D@114:<!0:->	KillStack(MustGen, loc15, W:Stack(loc15), ClobbersExit, bc#92, ExitValid)
+ 83  0 65:   D@90:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc15, W:SideState, ClobbersExit, bc#92, ExitInvalid)
+ 84  0 65:   D@93:< 3:->	ArithBitAnd(KnownInt32:D@146, Int32:D@71, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#104, ExitValid)
+ 85  0 65:  D@111:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#104, ExitInvalid)
+ 86  0 65:   D@94:<!0:->	MovHint(Check:Untyped:D@93, MustGen, loc8, W:SideState, ClobbersExit, bc#104, ExitInvalid)
+ 87  0 65:   D@96:< 1:->	ArithMul(Int32:D@93, Int32:D@75, Number|PureInt|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, Int32, Unchecked, bc#110, ExitValid)
+ 88  0 65:   D@45:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#110, ExitInvalid)
+ 89  0 65:   D@97:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#110, ExitInvalid)
+ 90  0 65:   D@99:< 2:->	ArithBitURShift(Int32:Kill:D@96, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#116, ExitValid)
+ 91  0 65:  D@102:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#116, ExitInvalid)
+ 92  0 65:  D@100:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc9, W:SideState, ClobbersExit, bc#116, ExitInvalid)
+ 93  0 65:  D@143:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#120, ExitValid)
+ 94  0 65:  D@103:<!0:->	MovHint(Check:Untyped:D@99, MustGen, loc9, W:SideState, ClobbersExit, bc#120, ExitInvalid)
+ 95  0 65:  D@107:< 2:->	Int52Rep(Int32:Kill:D@60, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#124, ExitValid)
+ 96  0 65:  D@104:< 1:->	Int52Rep(Int32:Kill:D@93, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#124, ExitValid)
+ 97  0 65:  D@105:<!2:->	ArithMul(Int52Rep:D@107<Int52>, Int52Rep:Kill:D@104<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#124, ExitValid)
+ 98  0 65:   D@92:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#124, ExitInvalid)
+ 99  0 65:  D@106:<!0:->	MovHint(Int52Rep:D@105<Int52>, MustGen, loc14, W:SideState, ClobbersExit, bc#124, ExitInvalid)
+100  0 65:   D@98:< 1:->	Int52Rep(Int32:Kill:D@99, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#130, ExitValid)
+101  0 65:  D@108:<!1:->	ArithAdd(Int52Rep:Kill:D@105<Int52>, Int52Rep:Kill:D@98<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#130, ExitValid)
+102  0 65:   D@89:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#130, ExitInvalid)
+103  0 65:  D@109:<!0:->	ZombieHint(Check:Int52Rep:D@1<Int52>, MustGen, loc14, W:SideState, ClobbersExit, bc#130, ExitInvalid)
+104  0 65:  D@140:< 2:->	ValueToInt32(Int52Rep:Kill:D@108<Int52>, Int32|PureInt|UseAsInt, Int32, bc#136, ExitValid)
+105  0 65:   D@88:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#136, ExitInvalid)
+106  0 65:  D@112:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc10, W:SideState, ClobbersExit, bc#136, ExitInvalid)
+107  0 65:   D@85:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#140, ExitValid)
+108  0 65:  D@115:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc10, W:SideState, ClobbersExit, bc#140, ExitInvalid)
+109  0 65:  D@117:< 2:->	ArithBitURShift(Int32:D@140, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#144, ExitValid)
+110  0 65:   D@84:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#144, ExitInvalid)
+111  0 65:  D@118:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc11, W:SideState, ClobbersExit, bc#144, ExitInvalid)
+112  0 65:   D@81:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#148, ExitValid)
+113  0 65:  D@121:<!0:->	MovHint(Check:Untyped:D@117, MustGen, loc11, W:SideState, ClobbersExit, bc#148, ExitInvalid)
+114  0 65:  D@149:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#152, ExitValid)
+115  0 65:  D@125:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#152, ExitInvalid)
+116  0 65:   D@74:<!0:->	KillStack(MustGen, loc15, W:Stack(loc15), ClobbersExit, bc#159, ExitValid)
+117  0 65:  D@129:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc15, W:SideState, ClobbersExit, bc#159, ExitInvalid)
+118  0 65:  D@132:< 1:->	ArithBitAnd(Int32:Kill:D@140, Int32:Kill:D@71, Int32|PureInt|NeedsNaNOrInfinity|UseAsInt, Int32, bc#171, ExitValid)
+119  0 65:   D@70:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#171, ExitInvalid)
+120  0 65:  D@133:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc12, W:SideState, ClobbersExit, bc#171, ExitInvalid)
+121  0 65:  D@135:< 1:->	ArithMul(Int32:Kill:D@75, Int32:D@78, Number|PureInt|NeedsNaNOrInfinity|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, Int32, Unchecked, bc#177, ExitValid)
+122  0 65:   D@66:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#177, ExitInvalid)
+123  0 65:  D@136:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#177, ExitInvalid)
+124  0 65:  D@138:<!1:->	ArithAdd(Int32:Kill:D@132, Int32:Kill:D@135, JS|MustGen|PureInt|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, Int32, Unchecked, bc#183, ExitValid)
+125  0 65:   D@63:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#183, ExitInvalid)
+126  0 65:  D@139:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc14, W:SideState, ClobbersExit, bc#183, ExitInvalid)
+127  0 65:  D@141:< 2:->	ArithBitURShift(Int32:Kill:D@138, Int32:Kill:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#189, ExitValid)
+128  0 65:   D@57:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#189, ExitInvalid)
+129  0 65:  D@142:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc13, W:SideState, ClobbersExit, bc#189, ExitInvalid)
+130  0 65:   D@51:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#193, ExitValid)
+131  0 65:  D@145:<!0:->	MovHint(Check:Untyped:D@141, MustGen, loc13, W:SideState, ClobbersExit, bc#193, ExitInvalid)
+132  0 65:   D@48:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#197, ExitValid)
+133  0 65:  D@148:<!0:->	MovHint(Check:Untyped:D@40, MustGen, loc14, W:SideState, ClobbersExit, bc#197, ExitInvalid)
+134  0 65:   D@42:<!0:->	KillStack(MustGen, loc15, W:Stack(loc15), ClobbersExit, bc#200, ExitValid)
+135  0 65:  D@150:<!0:->	MovHint(Check:Untyped:D@41, MustGen, loc15, W:SideState, ClobbersExit, bc#200, ExitInvalid)
+136  0 65:   D@87:< 1:->	Int52Rep(Int32:Kill:D@78, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#203, ExitValid)
+137  0 65:  D@152:<!2:->	ArithMul(Int52Rep:Kill:D@107<Int52>, Int52Rep:Kill:D@87<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#203, ExitValid)
+138  0 65:   D@37:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#203, ExitInvalid)
+139  0 65:  D@153:<!0:->	MovHint(Int52Rep:D@152<Int52>, MustGen, loc16, W:SideState, ClobbersExit, bc#203, ExitInvalid)
+140  0 65:   D@80:< 1:->	Int52Rep(Int32:Kill:D@117, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#209, ExitValid)
+141  0 65:  D@155:<!2:->	ArithAdd(Int52Rep:Kill:D@152<Int52>, Int52Rep:Kill:D@80<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#209, ExitValid)
+142  0 65:   D@35:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#209, ExitValid)
+143  0 65:  D@156:<!0:->	MovHint(Int52Rep:D@155<Int52>, MustGen, loc16, W:SideState, ClobbersExit, bc#209, ExitInvalid)
+144  0 65:   D@73:< 1:->	Int52Rep(Int32:Kill:D@141, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#215, ExitValid)
+145  0 65:  D@158:<!1:->	ArithAdd(Int52Rep:Kill:D@155<Int52>, Int52Rep:Kill:D@73<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#215, ExitValid)
+146  0 65:   D@33:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#215, ExitValid)
+147  0 65:  D@159:<!0:->	ZombieHint(Check:Int52Rep:D@1<Int52>, MustGen, loc16, W:SideState, ClobbersExit, bc#215, ExitInvalid)
+148  0 65:  D@137:< 2:->	ValueToInt32(Int52Rep:Kill:D@158<Int52>, Int32|PureInt|UseAsInt, Int32, bc#221, ExitValid)
+149  0 65:   D@31:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#221, ExitInvalid)
+150  0 65:  D@162:<!0:->	MovHint(Check:Untyped:D@137, MustGen, loc16, W:SideState, ClobbersExit, bc#221, ExitInvalid)
+151  0 65:  D@164:< 2:->	UInt32ToNumber(Int32:Kill:D@137, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#225, ExitValid)
+152  0 65:   D@29:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#225, ExitValid)
+153  0 65:  D@165:<!0:->	MovHint(Int52Rep:D@164<Int52>, MustGen, loc16, W:SideState, ClobbersExit, bc#225, ExitInvalid)
+154  0 65:  D@130:< 2:->	GetIndexedPropertyStorage(KnownCell:D@40, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, bc#229, ExitValid)
+155  0 65:    D@2:< 1:->	GetUndetachedTypeArrayLength(KnownCell:D@40, Int32|PureInt, Int32, Uint32Array+NonArray+InBounds+AsIs+Write, Exits, bc#229, ExitValid)
+156  0 65:  D@198:<!2:->	CheckInBounds(Int32:D@170, Int32:Kill:D@2, JS|MustGen|PureInt, Exits, bc#229, ExitValid)
+157  0 65:  D@167:<!0:->	PutByVal(KnownCell:D@40, Int32:Kill:D@41, Int52Rep:Kill:D@164<Int52>, KnownStorage:D@130, Check:Untyped:D@198, MustGen|VarArgs, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, W:TypedArrayProperties, ClobbersExit, bc#229, ExitValid)
+158  0 65:   D@27:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#235, ExitValid)
+159  0 65:  D@168:<!0:->	MovHint(Check:Untyped:D@40, MustGen, loc14, W:SideState, ClobbersExit, bc#235, ExitInvalid)
+160  0 65:   D@25:<!0:->	KillStack(MustGen, loc15, W:Stack(loc15), ClobbersExit, bc#238, ExitValid)
+161  0 65:  D@171:<!0:->	MovHint(Check:Untyped:D@170, MustGen, loc15, W:SideState, ClobbersExit, bc#238, ExitInvalid)
+162  0 65:   D@23:<!0:->	KillStack(MustGen, loc20, W:Stack(loc20), ClobbersExit, bc#241, ExitValid)
+163  0 65:  D@174:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc20, W:SideState, ClobbersExit, bc#241, ExitInvalid)
+164  0 65:   D@20:<!0:->	KillStack(MustGen, loc20, W:Stack(loc20), ClobbersExit, bc#248, ExitValid)
+165  0 65:  D@181:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc20, W:SideState, ClobbersExit, bc#248, ExitInvalid)
+166  0 65:  D@183:<!0:->	FilterGetByStatus(Check:Untyped:Kill:D@179, MustGen, (Simple, <id='uid:(imul)', [0x7f2500b17200:[0xb17200/11629056, Math, (0/0, 46/64){E:64, LN2:65, LN10:66, LOG2E:67, LOG10E:68, PI:69, SQRT1_2:70, SQRT2:71, Symbol.toStringTag:72, abs:73, acos:74, asin:75, atan:76, acosh:77, asinh:78, atanh:79, atan2:80, cbrt:81, ceil:82, clz32:83, cos:84, cosh:85, exp:86, expm1:87, floor:88, fround:89, hypot:90, log:91, log10:92, log1p:93, log2:94, max:95, min:96, pow:97, random:98, round:99, sign:100, sin:101, sinh:102, sqrt:103, tan:104, tanh:105, trunc:106, imul:107, f16round:108, sumPrecise:109}, NonArray, Unknown, Proto:0x37730803f08, Leaf (Watched)]], [], viaGlobalProxy = false, offset = 107>, seenInJIT = true), W:SideState, bc#257, ExitValid)
+167  0 65:   D@14:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#257, ExitValid)
+168  0 65:  D@187:<!0:->	ZombieHint(Check:Untyped:D@0, MustGen, loc16, W:SideState, ClobbersExit, bc#257, ExitInvalid)
+169  0 65:   D@12:<!0:->	KillStack(MustGen, loc19, W:Stack(loc19), ClobbersExit, bc#263, ExitValid)
+170  0 65:  D@189:<!0:->	ZombieHint(Check:Int52Rep:D@1<Int52>, MustGen, loc19, W:SideState, ClobbersExit, bc#263, ExitInvalid)
+171  0 65:   D@10:<!0:->	KillStack(MustGen, loc18, W:Stack(loc18), ClobbersExit, bc#266, ExitValid)
+172  0 65:  D@191:<!0:->	ZombieHint(Check:Int52Rep:D@1<Int52>, MustGen, loc18, W:SideState, ClobbersExit, bc#266, ExitInvalid)
+173  0 65:  D@193:<!0:->	FilterCallLinkStatus(Check:Untyped:Kill:D@186, MustGen, Statically Proved, (Function: Object: 0x37730fb3080 with butterfly (nil) (Structure 0x7f2500b11a60:[0xb11a60/11606624, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]), StructureID: 11606624; Executable: NativeExecutable:0x5e0cd90/0x5b98740), W:SideState, bc#269, ExitValid)
+174  0 65:  D@196:< 2:->	ArithMul(Int32:Kill:D@146, Int32:Kill:D@151, Int32|PureNum|UseAsInt, Int32, Unchecked, bc#269, ExitValid)
+175  0 65:    D@8:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#269, ExitValid)
+176  0 65:  D@197:<!0:->	ZombieHint(Check:Untyped:Kill:D@0, MustGen, loc16, W:SideState, ClobbersExit, bc#269, ExitInvalid)
+177  0 65:    D@6:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#276, ExitInvalid)
+178  0 65:  D@172:<!0:->	MovHint(Check:Untyped:D@196, MustGen, loc16, W:SideState, ClobbersExit, bc#276, ExitInvalid)
+179  0 65:  D@169:< 1:->	UInt32ToNumber(Int32:Kill:D@196, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#280, ExitValid)
+180  0 65:    D@3:<!0:->	KillStack(MustGen, loc16, W:Stack(loc16), ClobbersExit, bc#280, ExitValid)
+181  0 65:  D@166:<!0:->	ZombieHint(Check:Int52Rep:Kill:D@1<Int52>, MustGen, loc16, W:SideState, ClobbersExit, bc#280, ExitInvalid)
+182  0 65:  D@163:<!0:->	PutByVal(KnownCell:D@40, Int32:Kill:D@170, Int52Rep:Kill:D@169<Int52>, KnownStorage:Kill:D@130, Check:Untyped:Kill:D@198, MustGen|VarArgs, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, W:TypedArrayProperties, ClobbersExit, bc#284, ExitValid)
+183  0 65:  D@160:<!0:->	Return(Check:Untyped:Kill:D@40, MustGen, W:SideState, Exits, bc#290, ExitValid)
+     0 65:   States: InvalidBranchDirection, StructuresAreWatched, CFAInvalidated
+     0 65:   Live: 
+     0 65:   Values: 
+
+       65: GC Values:
+       65:     Strong:Cell: 0x37730fc6080 (%Dm:FunctionExecutable), StructureID: 11601584
+       65:     Weak:Object: 0x37730fb3100 with butterfly (nil) (Structure %Ck:Function), StructureID: 11607296
+       65:     Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032
+       65:     Strong:Cell: 0x37730db20d8 (%D7:SymbolTable), StructureID: 11603376
+       65:     Weak:Object: 0x37730ff0130 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032
+       65:     Weak:Object: 0x37730855088 with butterfly 0x37730fc8908(base=0x37730fc8700) (Structure %Bw:GlobalObject), StructureID: 11623456
+       65:     Weak:Object: 0x37730fd4300 with butterfly 0x37730fc8dc8(base=0x37730fc8bc0) (Structure %B3:Math), StructureID: 11629056
+       65:     Weak:Object: 0x37730fb3080 with butterfly (nil) (Structure %C3:Function), StructureID: 11606624
+       65: Desired watchpoints:
+       65:     Watchpoint sets: 0x377306da120, 0x37731903a80
+       65:     Inline watchpoint sets: 0x7f2500b11ac8, 0x7f2500b16698, 0x377307b0fc8, 0x7f2500b17268, 0x7f2500b11d68
+       65:     SymbolTables: 0x37730db20d8
+       65:     FunctionExecutables: 0x37730fc6080
+       65:     Buffer views: 
+       65:     Object property conditions: <Object: 0x37730855088 with butterfly 0x37730fc8908(base=0x37730fc8700) (Structure %Bw:GlobalObject), StructureID: 11623456: Equivalence of Math with Object: 0x37730fd4300 with butterfly 0x37730fc8dc8(base=0x37730fc8bc0) (Structure %B3:Math), StructureID: 11629056>
+       65: Structures:
+       65:     %B3:Math                = 0x7f2500b17200:[0xb17200/11629056, Math, (0/0, 46/64){E:64, LN2:65, LN10:66, LOG2E:67, LOG10E:68, PI:69, SQRT1_2:70, SQRT2:71, Symbol.toStringTag:72, abs:73, acos:74, asin:75, atan:76, acosh:77, asinh:78, atanh:79, atan2:80, cbrt:81, ceil:82, clz32:83, cos:84, cosh:85, exp:86, expm1:87, floor:88, fround:89, hypot:90, log:91, log10:92, log1p:93, log2:94, max:95, min:96, pow:97, random:98, round:99, sign:100, sin:101, sinh:102, sqrt:103, tan:104, tanh:105, trunc:106, imul:107, f16round:108, sumPrecise:109}, NonArray, Unknown, Proto:0x37730803f08, Leaf (Watched)]
+       65:     %Bw:GlobalObject        = 0x7f2500b15c20:[0xb15c20/11623456, GlobalObject, (0/0, 51/64){Object:64, Function:65, Array:66, RegExp:67, Iterator:68, SharedArrayBuffer:69, SuppressedError:70, DisposableStack:71, AsyncDisposableStack:72, String:73, Promise:74, BigInt:75, Symbol:76, Intl:77, Temporal:78, ShadowRealm:79, asyncContext:80, createFIFO:81, requireESM:82, loadEsmIntoCjs:83, internalRequire:84, overridableRequire:85, createUninitializedArrayBuffer:86, resolveSync:87, createInternalModuleById:88, requireCommonJS:89, requireNativeModule:90, createCommonJSModule:91, evaluateCommonJSModule:92, evictIsolationSourceProviderCache:93, Buffer:94, TransformStream:95, TransformStreamDefaultController:96, ReadableByteStreamController:97, ReadableStream:98, ReadableStreamBYOBReader:99, ReadableStreamBYOBRequest:100, ReadableStreamDefaultController:101, ReadableStreamDefaultReader:102, WritableStream:103, WritableStreamDefaultController:104, WritableStreamDefaultWriter:105, AbortSignal:106, self:107, onmessage:108, onerror:109, console:110, Uint32Array:111, Float64Array:112, performance:113, Math:114}, NonArray, ChangePrototype, Proto:0x37730803f08, Dictionary, Leaf (Watched)]
+       65:     %C3:Function            = 0x7f2500b11a60:[0xb11a60/11606624, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]
+       65:     %CP:JSModuleEnvironment = 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]
+       65:     %Ck:Function            = 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]
+       65:     %D7:SymbolTable         = 0x7f2500b10db0:[0xb10db0/11603376, SymbolTable, (0/0, 0/0){}, NonArray, Unknown, Leaf]
+       65:     %Dm:FunctionExecutable  = 0x7f2500b106b0:[0xb106b0/11601584, FunctionExecutable, (0/0, 0/0){}, NonArray, Unknown, Leaf]
+       65:     %Dw:Uint32Array         = 0x7f2500b16b00:[0xb16b00/11627264, Uint32Array, (0/0, 0/0){}, NonArray, Unknown, Proto:0x37730fd42c0, Leaf (Watched)]
+
+Graph just before FTL lowering:
+
+       65: DFG for runRound#EGYmxQ:[0x37730ff89c0->0x37730ff8560->0x37730fc6000, DFGFunctionCall, 112 (DidTryToEnterInLoop) (StrictMode)]:
+       65:   Fixpoint state: FixpointConverged; Form: SSA; Unification state: GloballyUnified; Ref count state: ExactRefCount
+       65:   Argument formats for entrypoint index: 0 : FlushedJSValue, FlushedInt32, FlushedInt32, FlushedCell
+
+     0 65: Block #0 (bc#0): (OSR target)
+     0 65:   Execution count: 1.000000
+     0 65:   Predecessors:
+     0 65:   Successors: #1 #4
+     0 65:   Dominated by: #0
+     0 65:   Dominates: #0 #1 #2 #3 #4 #5 #6 #7 #8 #9 #10 #11 #12
+     0 65:   Dominance Frontier: 
+     0 65:   Iterated Dominance Frontier: 
+     0 65:   Backwards dominates by: #root #0
+     0 65:   Backwards dominates: #0
+     0 65:   Control equivalent to: #0
+     0 65:   States: StructuresAreWatched
+     0 65:   Live: 
+     0 65:   Values: 
+  0  0 65:   D@98:< 18:->	JSConstant(JS|PureInt, Other, Undefined, bc#0, ExitValid)
+  1  0 65:   D@48:< 4:->	Int52Constant(Int52|PureInt, BoolInt32, Int32: 0, bc#0, ExitValid)
+  2  0 65:   D@16:< 1:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff01d0 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, bc#0, ExitValid)
+  3  0 65:  D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+  4  0 65:   D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+  5  0 65:   D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, bc#0, ExitValid)
+  6  0 65:  D@123:< 1:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1431655766, bc#0, ExitValid)
+  7  0 65:   D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+  8  0 65:   D@41:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+  9  0 65:   D@70:<!0:->	InitializeEntrypointArguments(MustGen, W:SideState, ClobbersExit, bc#0, ExitValid)
+ 10  0 65:   D@68:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+ 11  0 65:   D@63:< 2:->	GetStack(JS|PureInt, Int32, arg1, machine:arg1, FlushedInt32, R:Stack(arg1), bc#0, ExitValid)
+ 12  0 65:   D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+ 13  0 65:   D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+ 14  0 65:  D@142:<!0:->	AssertNotEmpty(Check:Untyped:D@60, MustGen, W:SideState, Exits, bc#0, ExitValid)
+ 15  0 65:  D@139:<!0:->	CheckStructure(Cell:D@60, MustGen, [%Dw:Uint32Array], R:JSCell_structureID, Exits, bc#0, ExitValid)
+ 16  0 65:   D@39:<!0:->	KillStack(MustGen, loc0, W:Stack(loc0), ClobbersExit, bc#0, ExitValid)
+ 17  0 65:    D@5:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc0, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 18  0 65:   D@36:<!0:->	KillStack(MustGen, loc1, W:Stack(loc1), ClobbersExit, bc#0, ExitInvalid)
+ 19  0 65:    D@7:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc1, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 20  0 65:   D@32:<!0:->	KillStack(MustGen, loc2, W:Stack(loc2), ClobbersExit, bc#0, ExitInvalid)
+ 21  0 65:    D@9:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc2, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 22  0 65:   D@29:<!0:->	KillStack(MustGen, loc3, W:Stack(loc3), ClobbersExit, bc#0, ExitInvalid)
+ 23  0 65:   D@11:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc3, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 24  0 65:   D@27:<!0:->	KillStack(MustGen, loc4, W:Stack(loc4), ClobbersExit, bc#0, ExitInvalid)
+ 25  0 65:   D@13:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc4, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 26  0 65:   D@25:<!0:->	KillStack(MustGen, loc4, W:Stack(loc4), ClobbersExit, bc#0, ExitInvalid)
+ 27  0 65:   D@17:<!0:->	MovHint(Check:Untyped:Kill:D@16, MustGen, loc4, W:SideState, ClobbersExit, bc#0, ExitInvalid)
+ 28  0 65:   D@18:<!0:->	ExitOK(MustGen, W:SideState, bc#0, ExitValid)
+ 29  0 65:   D@19:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#0, ExitValid)
+ 30  0 65:   D@23:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#1, ExitValid)
+ 31  0 65:   D@22:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc5, W:SideState, ClobbersExit, bc#1, ExitInvalid)
+ 32  0 65:   D@20:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#4, ExitValid)
+ 33  0 65:   D@24:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc6, W:SideState, ClobbersExit, bc#4, ExitInvalid)
+ 34  0 65:   D@14:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#7, ExitValid)
+ 35  0 65:   D@26:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc7, W:SideState, ClobbersExit, bc#7, ExitInvalid)
+ 36  0 65:   D@30:< 2:->	ArithBitXor(Int32:D@63, KnownInt32:D@122, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#10, ExitValid)
+ 37  0 65:   D@12:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#10, ExitInvalid)
+ 38  0 65:   D@31:<!0:->	MovHint(Check:Untyped:D@30, MustGen, loc5, W:SideState, ClobbersExit, bc#10, ExitInvalid)
+ 39  0 65:   D@34:< 2:->	ArithBitXor(Int32:Kill:D@63, KnownInt32:Kill:D@123, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#16, ExitValid)
+ 40  0 65:   D@10:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#16, ExitInvalid)
+ 41  0 65:   D@35:<!0:->	MovHint(Check:Untyped:D@34, MustGen, loc6, W:SideState, ClobbersExit, bc#16, ExitInvalid)
+ 42  0 65:    D@8:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#22, ExitValid)
+ 43  0 65:   D@38:<!0:->	MovHint(Check:Untyped:D@37, MustGen, loc7, W:SideState, ClobbersExit, bc#22, ExitInvalid)
+ 44  0 65:    D@6:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#25, ExitValid)
+ 45  0 65:   D@40:<!0:->	MovHint(Check:Untyped:D@37, MustGen, loc8, W:SideState, ClobbersExit, bc#25, ExitInvalid)
+ 46  0 65:   D@43:< 1:->	CompareLess(Int32:D@37, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#28, ExitValid)
+ 47  0 65:   D@44:<!0:->	Branch(KnownBoolean:Kill:D@43, MustGen, T:#1/w:10.000000, F:#4/w:1.000000, W:SideState, bc#28, ExitInvalid)
+     0 65:   States: TakeBoth, StructuresAreWatched
+     0 65:   Live: D@30, D@34, D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@122
+     0 65:   Values: D@30=>(Int32, 1:StructuresAreWatched), D@34=>(Int32, 1:StructuresAreWatched), D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), D@49=>(OtherObj, NonArray, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 1:StructuresAreWatched), D@60=>(Uint32Array, Uint32ArrayMode, [%Dw:Uint32Array], 1:StructuresAreWatched), D@62=>(Int32, 1:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 1:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 1:StructuresAreWatched)
+
+     1 65: Block #1 (bc#32):
+     1 65:   Execution count: 10.000000
+     1 65:   Predecessors: #0
+     1 65:   Successors: #3
+     1 65:   Dominated by: #0 #1
+     1 65:   Dominates: #1 #2 #3 #5 #6 #7 #8 #10 #11 #12
+     1 65:   Dominance Frontier: #9
+     1 65:   Iterated Dominance Frontier: #9
+     1 65:   Backwards dominates by: #root #1 #3
+     1 65:   Backwards dominates: #1
+     1 65:   Control equivalent to: #1 #3
+     1 65:   States: StructuresAreWatched
+     1 65:   Live: D@30, D@34, D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@122
+     1 65:   Values: D@30=>(Int32, 1:StructuresAreWatched), D@34=>(Int32, 1:StructuresAreWatched), D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), D@49=>(OtherObj, NonArray, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 1:StructuresAreWatched), D@60=>(Uint32Array, Uint32ArrayMode, [%Dw:Uint32Array], 1:StructuresAreWatched), D@62=>(Int32, 1:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 1:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 1:StructuresAreWatched)
+  0  1 65:   D@72:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  1  1 65:   D@76:< 1:->	Upsilon(KnownInt32:Kill:D@30, ^59, W:SideState, bc#32, ExitValid)
+  2  1 65:   D@80:< 1:->	Upsilon(KnownInt32:Kill:D@34, ^57, W:SideState, bc#32, ExitValid)
+  3  1 65:   D@83:< 1:->	Upsilon(KnownInt32:D@37, ^55, W:SideState, bc#32, ExitValid)
+  4  1 65:   D@86:< 1:->	Upsilon(KnownInt32:D@37, ^42, W:SideState, bc#32, ExitValid)
+  5  1 65:  D@102:< 1:->	GetUndetachedTypeArrayLength(KnownCell:D@60, Int32|PureInt, Int32, Uint32Array+NonArray+InBounds+AsIs+Read, Exits, bc#70, exit: bc#32, ExitValid)
+  6  1 65:  D@104:<!8:->	CheckInBounds(Int32:D@77, Int32:Kill:D@102, JS|MustGen|PureInt, Exits, bc#70, exit: bc#32, ExitValid)
+  7  1 65:  D@141:<!0:->	Jump(MustGen, T:#3, W:SideState, bc#32, ExitValid)
+     1 65:   States: InvalidBranchDirection, StructuresAreWatched
+     1 65:   Live: D@37, shadow(D@42), D@48<Int52>, D@49, shadow(D@55), shadow(D@57), shadow(D@59), D@60, D@62, D@77, D@98, D@104, D@122
+     1 65:   Values: D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), shadow(D@42)=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), D@49=>(OtherObj, NonArray, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 1:StructuresAreWatched), shadow(D@55)=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), shadow(D@57)=>(Int32, 1:StructuresAreWatched), shadow(D@59)=>(Int32, 1:StructuresAreWatched), D@60=>(Uint32Array, Uint32ArrayMode, [%Dw:Uint32Array], 1:StructuresAreWatched), D@62=>(Int32, 1:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 1:StructuresAreWatched), D@104=>(Int32, 1:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 1:StructuresAreWatched)
+
+     2 65: Block #2 (bc#32):
+     2 65:   Execution count: 10.000000
+     2 65:   Predecessors: #10
+     2 65:   Successors: #3
+     2 65:   Dominated by: #0 #1 #2 #3 #10 #11 #12
+     2 65:   Dominates: #2
+     2 65:   Dominance Frontier: #3
+     2 65:   Iterated Dominance Frontier: #3 #9
+     2 65:   Backwards dominates by: #root #2
+     2 65:   Backwards dominates: #2
+     2 65:   Control equivalent to: #2
+     2 65:   Containing loop headers: #3
+     2 65:   States: StructuresAreWatched
+     2 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@218, D@224, D@227, D@231
+     2 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@218=>(Int32, 2:StructuresAreWatched), D@224=>(Int32, 2:StructuresAreWatched), D@227=>(Int32, 2:StructuresAreWatched), D@231=>(Int32, 2:StructuresAreWatched)
+  0  2 65:  D@109:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  1  2 65:  D@108:< 1:->	Upsilon(KnownInt32:Kill:D@224, ^59, W:SideState, bc#32, ExitValid)
+  2  2 65:   D@73:< 1:->	Upsilon(KnownInt32:Kill:D@227, ^57, W:SideState, bc#32, ExitValid)
+  3  2 65:   D@52:< 1:->	Upsilon(KnownInt32:Kill:D@218, ^55, W:SideState, bc#32, ExitValid)
+  4  2 65:   D@47:< 1:->	Upsilon(KnownInt32:Kill:D@231, ^42, W:SideState, bc#32, ExitValid)
+  5  2 65:  D@152:<!0:->	Jump(MustGen, T:#3, W:SideState, bc#32, ExitValid)
+     2 65:   States: InvalidBranchDirection, StructuresAreWatched
+     2 65:   Live: D@37, shadow(D@42), D@48<Int52>, D@49, shadow(D@55), shadow(D@57), shadow(D@59), D@60, D@62, D@77, D@98, D@104, D@122
+     2 65:   Values: D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), shadow(D@42)=>(Int32, 1:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 1:StructuresAreWatched), shadow(D@55)=>(Int32, 1:StructuresAreWatched), shadow(D@57)=>(Int32, 1:StructuresAreWatched), shadow(D@59)=>(Int32, 1:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 1:StructuresAreWatched), D@62=>(Int32, 1:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 1:StructuresAreWatched), D@104=>(Int32, 1:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 1:StructuresAreWatched)
+
+     3 65: Block #3 (bc#32): (OSR target)
+     3 65:   Execution count: 10.000000
+     3 65:   Predecessors: #1 #2
+     3 65:   Successors: #12 #5
+     3 65:   Dominated by: #0 #1 #3
+     3 65:   Dominates: #2 #3 #5 #6 #7 #8 #10 #11 #12
+     3 65:   Dominance Frontier: #3 #9
+     3 65:   Iterated Dominance Frontier: #3 #9
+     3 65:   Backwards dominates by: #root #3
+     3 65:   Backwards dominates: #1 #3
+     3 65:   Control equivalent to: #1 #3
+     3 65:   Loop header, contains: #2 #3 #10 #11 #12
+     3 65:   Containing loop headers: #3
+     3 65:   States: StructuresAreWatched
+     3 65:   Live: D@37, shadow(D@42), D@48<Int52>, D@49, shadow(D@55), shadow(D@57), shadow(D@59), D@60, D@62, D@77, D@98, D@104, D@122
+     3 65:   Values: D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched), shadow(D@42)=>(Int32, 1:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 1:StructuresAreWatched), shadow(D@55)=>(Int32, 1:StructuresAreWatched), shadow(D@57)=>(Int32, 1:StructuresAreWatched), shadow(D@59)=>(Int32, 1:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 1:StructuresAreWatched), D@62=>(Int32, 1:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 1:StructuresAreWatched), D@104=>(Int32, 1:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 1:StructuresAreWatched)
+  0  3 65:   D@59:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+  1  3 65:   D@88:<!0:->	MovHint(Check:Untyped:D@59, MustGen, loc5, W:SideState, ClobbersExit, bc#32, ExitInvalid)
+  2  3 65:   D@57:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+  3  3 65:   D@91:<!0:->	MovHint(Check:Untyped:D@57, MustGen, loc6, W:SideState, ClobbersExit, bc#32, ExitInvalid)
+  4  3 65:   D@55:< 3:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+  5  3 65:   D@94:<!0:->	MovHint(Check:Untyped:D@55, MustGen, loc7, W:SideState, ClobbersExit, bc#32, ExitInvalid)
+  6  3 65:   D@42:<!2:->	Phi(Int32|MustGen|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+  7  3 65:   D@95:<!0:->	MovHint(Check:Untyped:D@42, MustGen, loc8, W:SideState, ClobbersExit, bc#32, ExitInvalid)
+  8  3 65:  D@212:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  9  3 65:   D@45:<!0:->	LoopHint(MustGen, W:SideState, bc#32, ExitValid)
+ 10  3 65:   D@46:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+ 11  3 65:  D@229:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#34, ExitValid)
+ 12  3 65:   D@50:<!0:->	MovHint(Check:Untyped:D@49, MustGen, loc14, W:SideState, ClobbersExit, bc#34, ExitInvalid)
+ 13  3 65:   D@53:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+ 14  3 65:  D@270:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#41, ExitValid)
+ 15  3 65:   D@54:<!0:->	MovHint(Check:Untyped:D@53, MustGen, loc9, W:SideState, ClobbersExit, bc#41, ExitInvalid)
+ 16  3 65:   D@56:<!0:->	CheckNotEmpty(Check:Untyped:D@53, MustGen, Exits, bc#50, ExitValid)
+ 17  3 65:  D@272:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#53, ExitValid)
+ 18  3 65:   D@58:<!0:->	MovHint(Check:Untyped:D@59, MustGen, loc13, W:SideState, ClobbersExit, bc#53, ExitInvalid)
+ 19  3 65:  D@288:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#56, ExitValid)
+ 20  3 65:   D@61:<!0:->	MovHint(Check:Untyped:D@57, MustGen, loc12, W:SideState, ClobbersExit, bc#56, ExitInvalid)
+ 21  3 65:  D@291:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#59, ExitValid)
+ 22  3 65:   D@64:<!0:->	MovHint(Check:Untyped:D@60, MustGen, loc11, W:SideState, ClobbersExit, bc#59, ExitInvalid)
+ 23  3 65:   D@66:<!0:->	FilterCallLinkStatus(Check:Untyped:D@53, MustGen, (Function: Object: 0x37730fb3100 with butterfly (nil) (Structure 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]), StructureID: 11607296; Executable: mulwide#DvJRxU:[0x37730ff8720->0x37730ff8640->0x37730fc6080, DFGFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]), W:SideState, bc#62, ExitValid)
+ 24  3 65:   D@67:<!0:->	CheckIsConstant(Check:Cell:D@53, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+ 25  3 65:   D@69:<!0:->	DirectCall(Check:Untyped:Kill:D@53, Check:Untyped:D@49, Check:Untyped:D@59, Check:Untyped:D@57, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+ 26  3 65:  D@137:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+ 27  3 65:  D@293:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#67, ExitValid)
+ 28  3 65:   D@71:<!0:->	MovHint(Check:Untyped:D@55, MustGen, loc9, W:SideState, ClobbersExit, bc#67, ExitInvalid)
+ 29  3 65:  D@125:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+ 30  3 65:   D@74:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@125, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+ 31  3 65:  D@297:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#70, ExitInvalid)
+ 32  3 65:   D@75:<!0:->	MovHint(Int52Rep:D@74<Int52>, MustGen, loc10, W:SideState, ClobbersExit, bc#70, ExitInvalid)
+ 33  3 65:   D@78:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@125, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+ 34  3 65:  D@300:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#76, ExitInvalid)
+ 35  3 65:   D@79:<!0:->	ZombieHint(Check:Int52Rep:D@48<Int52>, MustGen, loc11, W:SideState, ClobbersExit, bc#76, ExitInvalid)
+ 36  3 65:  D@128:< 1:->	ValueToInt32(Int52Rep:Kill:D@74<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 37  3 65:  D@129:< 1:->	ValueToInt32(Int52Rep:Kill:D@78<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 38  3 65:   D@81:< 1:->	ArithBitXor(KnownInt32:Kill:D@128, KnownInt32:Kill:D@129, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 39  3 65:   D@99:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#82, ExitInvalid)
+ 40  3 65:   D@82:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc10, W:SideState, ClobbersExit, bc#82, ExitInvalid)
+ 41  3 65:   D@84:< 4:->	ArithBitXor(Int32:Kill:D@81, Int32:Kill:D@55, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+ 42  3 65:  D@156:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#88, ExitInvalid)
+ 43  3 65:   D@85:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc9, W:SideState, ClobbersExit, bc#88, ExitInvalid)
+ 44  3 65:  D@149:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#94, ExitValid)
+ 45  3 65:   D@87:<!0:->	MovHint(Check:Untyped:D@84, MustGen, loc7, W:SideState, ClobbersExit, bc#94, ExitInvalid)
+ 46  3 65:   D@89:<!4:->	ArithAdd(Int32:Kill:D@59, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+ 47  3 65:  D@117:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#97, ExitInvalid)
+ 48  3 65:   D@90:<!0:->	MovHint(Check:Untyped:D@89, MustGen, loc5, W:SideState, ClobbersExit, bc#97, ExitInvalid)
+ 49  3 65:   D@92:<!4:->	ArithAdd(Int32:Kill:D@57, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+ 50  3 65:  D@294:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#100, ExitInvalid)
+ 51  3 65:   D@93:<!0:->	MovHint(Check:Untyped:D@92, MustGen, loc6, W:SideState, ClobbersExit, bc#100, ExitInvalid)
+ 52  3 65:   D@96:<!3:->	ArithAdd(Int32:Kill:D@42, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+ 53  3 65:  D@279:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#103, ExitInvalid)
+ 54  3 65:   D@97:<!0:->	MovHint(Check:Untyped:D@96, MustGen, loc8, W:SideState, ClobbersExit, bc#103, ExitInvalid)
+ 55  3 65:  D@100:< 1:->	CompareLess(Int32:D@96, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+ 56  3 65:  D@101:<!0:->	Branch(KnownBoolean:Kill:D@100, MustGen, T:#12/w:10.000000, F:#5/w:1.000000, W:SideState, bc#106, ExitInvalid)
+     3 65:   States: TakeBoth, StructuresAreWatched
+     3 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@84, D@89, D@92, D@96, D@98, D@104, D@122
+     3 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@84=>(Int32, 2:StructuresAreWatched), D@89=>(Int32, 2:StructuresAreWatched), D@92=>(Int32, 2:StructuresAreWatched), D@96=>(Int32, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched)
+
+     4 65: Block #4 (bc#110):
+     4 65:   Execution count: 1.000000
+     4 65:   Predecessors: #0
+     4 65:   Successors: #9
+     4 65:   Dominated by: #0 #4
+     4 65:   Dominates: #4
+     4 65:   Dominance Frontier: #9
+     4 65:   Iterated Dominance Frontier: #9
+     4 65:   Backwards dominates by: #root #4 #9
+     4 65:   Backwards dominates: #4
+     4 65:   Control equivalent to: #4
+     4 65:   States: StructuresAreWatched
+     4 65:   Live: D@37
+     4 65:   Values: D@37=>(BoolInt32, Int32: 0, 1:StructuresAreWatched)
+  0  4 65:    D@3:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  1  4 65:    D@2:< 1:->	Upsilon(KnownInt32:Kill:D@37, ^51, W:SideState, bc#110, ExitValid)
+  2  4 65:  D@132:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+     4 65:   States: InvalidBranchDirection, StructuresAreWatched
+     4 65:   Live: shadow(D@51)
+     4 65:   Values: shadow(D@51)=>(BoolInt32, Int32: 0, 1:StructuresAreWatched)
+
+     5 65: Block #5 (bc#110):
+     5 65:   Execution count: 1.000000
+     5 65:   Predecessors: #3
+     5 65:   Successors: #9
+     5 65:   Dominated by: #0 #1 #3 #5
+     5 65:   Dominates: #5
+     5 65:   Dominance Frontier: #9
+     5 65:   Iterated Dominance Frontier: #9
+     5 65:   Backwards dominates by: #root #5 #9
+     5 65:   Backwards dominates: #5
+     5 65:   Control equivalent to: #5
+     5 65:   States: StructuresAreWatched
+     5 65:   Live: D@84
+     5 65:   Values: D@84=>(Int32, 2:StructuresAreWatched)
+  0  5 65:  D@273:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  1  5 65:  D@250:< 1:->	Upsilon(KnownInt32:Kill:D@84, ^51, W:SideState, bc#110, ExitValid)
+  2  5 65:  D@131:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+     5 65:   States: InvalidBranchDirection, StructuresAreWatched
+     5 65:   Live: shadow(D@51)
+     5 65:   Values: shadow(D@51)=>(Int32, 1:StructuresAreWatched)
+
+     6 65: Block #6 (bc#110):
+     6 65:   Execution count: 1.000000
+     6 65:   Predecessors: #10
+     6 65:   Successors: #9
+     6 65:   Dominated by: #0 #1 #3 #6 #10 #11 #12
+     6 65:   Dominates: #6
+     6 65:   Dominance Frontier: #9
+     6 65:   Iterated Dominance Frontier: #9
+     6 65:   Backwards dominates by: #root #6 #9
+     6 65:   Backwards dominates: #6
+     6 65:   Control equivalent to: #6
+     6 65:   States: StructuresAreWatched
+     6 65:   Live: D@218
+     6 65:   Values: D@218=>(Int32, 2:StructuresAreWatched)
+  0  6 65:  D@111:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  1  6 65:  D@110:< 1:->	Upsilon(KnownInt32:Kill:D@218, ^51, W:SideState, bc#110, ExitValid)
+  2  6 65:  D@146:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+     6 65:   States: InvalidBranchDirection, StructuresAreWatched
+     6 65:   Live: shadow(D@51)
+     6 65:   Values: shadow(D@51)=>(Int32, 1:StructuresAreWatched)
+
+     7 65: Block #7 (bc#110):
+     7 65:   Execution count: 1.000000
+     7 65:   Predecessors: #11
+     7 65:   Successors: #9
+     7 65:   Dominated by: #0 #1 #3 #7 #11 #12
+     7 65:   Dominates: #7
+     7 65:   Dominance Frontier: #9
+     7 65:   Iterated Dominance Frontier: #9
+     7 65:   Backwards dominates by: #root #7 #9
+     7 65:   Backwards dominates: #7
+     7 65:   Control equivalent to: #7
+     7 65:   States: StructuresAreWatched
+     7 65:   Live: D@289
+     7 65:   Values: D@289=>(Int32, 2:StructuresAreWatched)
+  0  7 65:  D@150:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  1  7 65:  D@148:< 1:->	Upsilon(KnownInt32:Kill:D@289, ^51, W:SideState, bc#110, ExitValid)
+  2  7 65:  D@157:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+     7 65:   States: InvalidBranchDirection, StructuresAreWatched
+     7 65:   Live: shadow(D@51)
+     7 65:   Values: shadow(D@51)=>(Int32, 1:StructuresAreWatched)
+
+     8 65: Block #8 (bc#110):
+     8 65:   Execution count: 1.000000
+     8 65:   Predecessors: #12
+     8 65:   Successors: #9
+     8 65:   Dominated by: #0 #1 #3 #8 #12
+     8 65:   Dominates: #8
+     8 65:   Dominance Frontier: #9
+     8 65:   Iterated Dominance Frontier: #9
+     8 65:   Backwards dominates by: #root #8 #9
+     8 65:   Backwards dominates: #8
+     8 65:   Control equivalent to: #8
+     8 65:   States: StructuresAreWatched
+     8 65:   Live: D@188
+     8 65:   Values: D@188=>(Int32, 2:StructuresAreWatched)
+  0  8 65:  D@174:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  1  8 65:  D@173:< 1:->	Upsilon(KnownInt32:Kill:D@188, ^51, W:SideState, bc#110, ExitValid)
+  2  8 65:  D@162:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+     8 65:   States: InvalidBranchDirection, StructuresAreWatched
+     8 65:   Live: shadow(D@51)
+     8 65:   Values: shadow(D@51)=>(Int32, 1:StructuresAreWatched)
+
+     9 65: Block #9 (bc#110):
+     9 65:   Execution count: 1.000000
+     9 65:   Predecessors: #5 #8 #7 #6 #4
+     9 65:   Successors:
+     9 65:   Dominated by: #0 #9
+     9 65:   Dominates: #9
+     9 65:   Dominance Frontier: 
+     9 65:   Iterated Dominance Frontier: 
+     9 65:   Backwards dominates by: #root #9
+     9 65:   Backwards dominates: #4 #5 #6 #7 #8 #9
+     9 65:   Control equivalent to: #9
+     9 65:   States: StructuresAreWatched
+     9 65:   Live: shadow(D@51)
+     9 65:   Values: shadow(D@51)=>(Int32, 1:StructuresAreWatched)
+  0  9 65:   D@51:< 2:->	Phi(Int32|PureInt, Int32, W:SideState, bc#110, ExitInvalid)
+  1  9 65:    D@1:<!0:->	MovHint(Check:Untyped:D@51, MustGen, loc7, W:SideState, ClobbersExit, bc#110, ExitInvalid)
+  2  9 65:    D@0:<!0:->	ExitOK(MustGen, W:SideState, bc#110, ExitValid)
+  3  9 65:  D@103:<!0:->	Return(Check:Untyped:Kill:D@51, MustGen, W:SideState, Exits, bc#110, ExitValid)
+     9 65:   States: InvalidBranchDirection, StructuresAreWatched, CFAInvalidated
+     9 65:   Live: 
+     9 65:   Values: 
+
+    10 65: Block #10 (bc#32):
+    10 65:   Execution count: 10.000000
+    10 65:   Predecessors: #11
+    10 65:   Successors: #2 #6
+    10 65:   Dominated by: #0 #1 #3 #10 #11 #12
+    10 65:   Dominates: #2 #6 #10
+    10 65:   Dominance Frontier: #3 #9
+    10 65:   Iterated Dominance Frontier: #3 #9
+    10 65:   Backwards dominates by: #root #10
+    10 65:   Backwards dominates: #10
+    10 65:   Control equivalent to: #10
+    10 65:   Containing loop headers: #3
+    10 65:   States: StructuresAreWatched
+    10 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@161, D@289, D@295, D@298
+    10 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@161=>(Int32, 2:StructuresAreWatched), D@289=>(Int32, 2:StructuresAreWatched), D@295=>(Int32, 2:StructuresAreWatched), D@298=>(Int32, 2:StructuresAreWatched)
+  0 10 65:  D@147:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  1 10 65:  D@175:<!0:->	LoopHint(MustGen, W:SideState, bc#32, ExitValid)
+  2 10 65:  D@176:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+  3 10 65:  D@144:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#34, ExitValid)
+  4 10 65:  D@180:<!0:->	MovHint(Check:Untyped:D@49, MustGen, loc14, W:SideState, ClobbersExit, bc#34, ExitInvalid)
+  5 10 65:  D@182:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+  6 10 65:  D@140:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#41, ExitValid)
+  7 10 65:  D@183:<!0:->	MovHint(Check:Untyped:D@182, MustGen, loc9, W:SideState, ClobbersExit, bc#41, ExitInvalid)
+  8 10 65:  D@185:<!0:->	CheckNotEmpty(Check:Untyped:D@182, MustGen, Exits, bc#50, ExitValid)
+  9 10 65:  D@130:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#53, ExitValid)
+ 10 10 65:  D@187:<!0:->	MovHint(Check:Untyped:D@295, MustGen, loc13, W:SideState, ClobbersExit, bc#53, ExitInvalid)
+ 11 10 65:  D@127:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#56, ExitValid)
+ 12 10 65:  D@190:<!0:->	MovHint(Check:Untyped:D@298, MustGen, loc12, W:SideState, ClobbersExit, bc#56, ExitInvalid)
+ 13 10 65:  D@124:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#59, ExitValid)
+ 14 10 65:  D@193:<!0:->	MovHint(Check:Untyped:D@60, MustGen, loc11, W:SideState, ClobbersExit, bc#59, ExitInvalid)
+ 15 10 65:  D@195:<!0:->	FilterCallLinkStatus(Check:Untyped:D@182, MustGen, (Function: Object: 0x37730fb3100 with butterfly (nil) (Structure 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]), StructureID: 11607296; Executable: mulwide#DvJRxU:[0x37730ff8720->0x37730ff8640->0x37730fc6080, DFGFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]), W:SideState, bc#62, ExitValid)
+ 16 10 65:  D@196:<!0:->	CheckIsConstant(Check:Cell:D@182, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+ 17 10 65:  D@197:<!0:->	DirectCall(Check:Untyped:Kill:D@182, Check:Untyped:D@49, Check:Untyped:D@295, Check:Untyped:D@298, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+ 18 10 65:  D@198:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+ 19 10 65:  D@121:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#67, ExitValid)
+ 20 10 65:  D@200:<!0:->	MovHint(Check:Untyped:D@289, MustGen, loc9, W:SideState, ClobbersExit, bc#67, ExitInvalid)
+ 21 10 65:  D@203:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+ 22 10 65:  D@204:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@203, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+ 23 10 65:  D@120:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#70, ExitInvalid)
+ 24 10 65:  D@205:<!0:->	MovHint(Int52Rep:D@204<Int52>, MustGen, loc10, W:SideState, ClobbersExit, bc#70, ExitInvalid)
+ 25 10 65:  D@209:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@203, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+ 26 10 65:  D@119:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#76, ExitInvalid)
+ 27 10 65:  D@210:<!0:->	ZombieHint(Check:Int52Rep:D@48<Int52>, MustGen, loc11, W:SideState, ClobbersExit, bc#76, ExitInvalid)
+ 28 10 65:  D@213:< 1:->	ValueToInt32(Int52Rep:Kill:D@204<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 29 10 65:  D@214:< 1:->	ValueToInt32(Int52Rep:Kill:D@209<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 30 10 65:  D@215:< 1:->	ArithBitXor(KnownInt32:Kill:D@213, KnownInt32:Kill:D@214, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 31 10 65:  D@118:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#82, ExitInvalid)
+ 32 10 65:  D@216:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc10, W:SideState, ClobbersExit, bc#82, ExitInvalid)
+ 33 10 65:  D@218:< 3:->	ArithBitXor(Int32:Kill:D@215, Int32:Kill:D@289, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+ 34 10 65:  D@116:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#88, ExitInvalid)
+ 35 10 65:  D@219:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc9, W:SideState, ClobbersExit, bc#88, ExitInvalid)
+ 36 10 65:  D@115:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#94, ExitValid)
+ 37 10 65:  D@221:<!0:->	MovHint(Check:Untyped:D@218, MustGen, loc7, W:SideState, ClobbersExit, bc#94, ExitInvalid)
+ 38 10 65:  D@224:<!2:->	ArithAdd(Int32:Kill:D@295, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+ 39 10 65:  D@114:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#97, ExitInvalid)
+ 40 10 65:  D@225:<!0:->	MovHint(Check:Untyped:D@224, MustGen, loc5, W:SideState, ClobbersExit, bc#97, ExitInvalid)
+ 41 10 65:  D@227:<!1:->	ArithAdd(Int32:Kill:D@298, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+ 42 10 65:  D@113:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#100, ExitInvalid)
+ 43 10 65:  D@228:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc6, W:SideState, ClobbersExit, bc#100, ExitInvalid)
+ 44 10 65:  D@231:<!2:->	ArithAdd(Int32:Kill:D@161, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+ 45 10 65:  D@112:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#103, ExitInvalid)
+ 46 10 65:  D@232:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc8, W:SideState, ClobbersExit, bc#103, ExitInvalid)
+ 47 10 65:  D@235:< 1:->	CompareLess(Int32:D@231, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+ 48 10 65:  D@236:<!0:->	Branch(KnownBoolean:Kill:D@235, MustGen, T:#2/w:10.000000, F:#6/w:1.000000, W:SideState, bc#106, ExitInvalid)
+    10 65:   States: TakeBoth, StructuresAreWatched
+    10 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@218, D@224, D@227, D@231
+    10 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@218=>(Int32, 2:StructuresAreWatched), D@224=>(Int32, 2:StructuresAreWatched), D@227=>(Int32, 2:StructuresAreWatched), D@231=>(Int32, 2:StructuresAreWatched)
+
+    11 65: Block #11 (bc#32):
+    11 65:   Execution count: 10.000000
+    11 65:   Predecessors: #12
+    11 65:   Successors: #10 #7
+    11 65:   Dominated by: #0 #1 #3 #11 #12
+    11 65:   Dominates: #2 #6 #7 #10 #11
+    11 65:   Dominance Frontier: #3 #9
+    11 65:   Iterated Dominance Frontier: #3 #9
+    11 65:   Backwards dominates by: #root #11
+    11 65:   Backwards dominates: #11
+    11 65:   Control equivalent to: #11
+    11 65:   Containing loop headers: #3
+    11 65:   States: StructuresAreWatched
+    11 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@138, D@151, D@181, D@188
+    11 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@138=>(Int32, 2:StructuresAreWatched), D@151=>(Int32, 2:StructuresAreWatched), D@181=>(Int32, 2:StructuresAreWatched), D@188=>(Int32, 2:StructuresAreWatched)
+  0 11 65:  D@172:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  1 11 65:  D@246:<!0:->	LoopHint(MustGen, W:SideState, bc#32, ExitValid)
+  2 11 65:  D@247:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+  3 11 65:  D@171:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#34, ExitValid)
+  4 11 65:  D@251:<!0:->	MovHint(Check:Untyped:D@49, MustGen, loc14, W:SideState, ClobbersExit, bc#34, ExitInvalid)
+  5 11 65:  D@253:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+  6 11 65:  D@170:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#41, ExitValid)
+  7 11 65:  D@254:<!0:->	MovHint(Check:Untyped:D@253, MustGen, loc9, W:SideState, ClobbersExit, bc#41, ExitInvalid)
+  8 11 65:  D@256:<!0:->	CheckNotEmpty(Check:Untyped:D@253, MustGen, Exits, bc#50, ExitValid)
+  9 11 65:  D@169:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#53, ExitValid)
+ 10 11 65:  D@258:<!0:->	MovHint(Check:Untyped:D@181, MustGen, loc13, W:SideState, ClobbersExit, bc#53, ExitInvalid)
+ 11 11 65:  D@168:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#56, ExitValid)
+ 12 11 65:  D@261:<!0:->	MovHint(Check:Untyped:D@151, MustGen, loc12, W:SideState, ClobbersExit, bc#56, ExitInvalid)
+ 13 11 65:  D@167:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#59, ExitValid)
+ 14 11 65:  D@264:<!0:->	MovHint(Check:Untyped:D@60, MustGen, loc11, W:SideState, ClobbersExit, bc#59, ExitInvalid)
+ 15 11 65:  D@266:<!0:->	FilterCallLinkStatus(Check:Untyped:D@253, MustGen, (Function: Object: 0x37730fb3100 with butterfly (nil) (Structure 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]), StructureID: 11607296; Executable: mulwide#DvJRxU:[0x37730ff8720->0x37730ff8640->0x37730fc6080, DFGFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]), W:SideState, bc#62, ExitValid)
+ 16 11 65:  D@267:<!0:->	CheckIsConstant(Check:Cell:D@253, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+ 17 11 65:  D@268:<!0:->	DirectCall(Check:Untyped:Kill:D@253, Check:Untyped:D@49, Check:Untyped:D@181, Check:Untyped:D@151, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+ 18 11 65:  D@269:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+ 19 11 65:  D@166:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#67, ExitValid)
+ 20 11 65:  D@271:<!0:->	MovHint(Check:Untyped:D@188, MustGen, loc9, W:SideState, ClobbersExit, bc#67, ExitInvalid)
+ 21 11 65:  D@274:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+ 22 11 65:  D@275:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@274, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+ 23 11 65:  D@165:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#70, ExitInvalid)
+ 24 11 65:  D@276:<!0:->	MovHint(Int52Rep:D@275<Int52>, MustGen, loc10, W:SideState, ClobbersExit, bc#70, ExitInvalid)
+ 25 11 65:  D@280:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@274, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+ 26 11 65:  D@164:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#76, ExitInvalid)
+ 27 11 65:  D@281:<!0:->	ZombieHint(Check:Int52Rep:D@48<Int52>, MustGen, loc11, W:SideState, ClobbersExit, bc#76, ExitInvalid)
+ 28 11 65:  D@284:< 1:->	ValueToInt32(Int52Rep:Kill:D@275<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 29 11 65:  D@285:< 1:->	ValueToInt32(Int52Rep:Kill:D@280<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 30 11 65:  D@286:< 1:->	ArithBitXor(KnownInt32:Kill:D@284, KnownInt32:Kill:D@285, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 31 11 65:  D@163:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#82, ExitInvalid)
+ 32 11 65:  D@287:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc10, W:SideState, ClobbersExit, bc#82, ExitInvalid)
+ 33 11 65:  D@289:< 4:->	ArithBitXor(Int32:Kill:D@286, Int32:Kill:D@188, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+ 34 11 65:  D@159:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#88, ExitInvalid)
+ 35 11 65:  D@290:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc9, W:SideState, ClobbersExit, bc#88, ExitInvalid)
+ 36 11 65:  D@158:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#94, ExitValid)
+ 37 11 65:  D@292:<!0:->	MovHint(Check:Untyped:D@289, MustGen, loc7, W:SideState, ClobbersExit, bc#94, ExitInvalid)
+ 38 11 65:  D@295:<!4:->	ArithAdd(Int32:Kill:D@181, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+ 39 11 65:  D@155:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#97, ExitInvalid)
+ 40 11 65:  D@296:<!0:->	MovHint(Check:Untyped:D@295, MustGen, loc5, W:SideState, ClobbersExit, bc#97, ExitInvalid)
+ 41 11 65:  D@298:<!4:->	ArithAdd(Int32:Kill:D@151, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+ 42 11 65:  D@154:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#100, ExitInvalid)
+ 43 11 65:  D@299:<!0:->	MovHint(Check:Untyped:D@298, MustGen, loc6, W:SideState, ClobbersExit, bc#100, ExitInvalid)
+ 44 11 65:  D@161:<!3:->	ArithAdd(Int32:Kill:D@138, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+ 45 11 65:  D@153:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#103, ExitInvalid)
+ 46 11 65:  D@160:<!0:->	MovHint(Check:Untyped:D@161, MustGen, loc8, W:SideState, ClobbersExit, bc#103, ExitInvalid)
+ 47 11 65:  D@145:< 1:->	CompareLess(Int32:D@161, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+ 48 11 65:  D@126:<!0:->	Branch(KnownBoolean:Kill:D@145, MustGen, T:#10/w:10.000000, F:#7/w:1.000000, W:SideState, bc#106, ExitInvalid)
+    11 65:   States: TakeBoth, StructuresAreWatched
+    11 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@161, D@289, D@295, D@298
+    11 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@161=>(Int32, 2:StructuresAreWatched), D@289=>(Int32, 2:StructuresAreWatched), D@295=>(Int32, 2:StructuresAreWatched), D@298=>(Int32, 2:StructuresAreWatched)
+
+    12 65: Block #12 (bc#32):
+    12 65:   Execution count: 10.000000
+    12 65:   Predecessors: #3
+    12 65:   Successors: #11 #8
+    12 65:   Dominated by: #0 #1 #3 #12
+    12 65:   Dominates: #2 #6 #7 #8 #10 #11 #12
+    12 65:   Dominance Frontier: #3 #9
+    12 65:   Iterated Dominance Frontier: #3 #9
+    12 65:   Backwards dominates by: #root #12
+    12 65:   Backwards dominates: #12
+    12 65:   Control equivalent to: #12
+    12 65:   Containing loop headers: #3
+    12 65:   States: StructuresAreWatched
+    12 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@84, D@89, D@92, D@96, D@98, D@104, D@122
+    12 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@84=>(Int32, 2:StructuresAreWatched), D@89=>(Int32, 2:StructuresAreWatched), D@92=>(Int32, 2:StructuresAreWatched), D@96=>(Int32, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched)
+  0 12 65:  D@249:<!0:->	ExitOK(MustGen, W:SideState, bc#32, ExitValid)
+  1 12 65:  D@283:<!0:->	LoopHint(MustGen, W:SideState, bc#32, ExitValid)
+  2 12 65:  D@278:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+  3 12 65:  D@245:<!0:->	KillStack(MustGen, loc14, W:Stack(loc14), ClobbersExit, bc#34, ExitValid)
+  4 12 65:  D@265:<!0:->	MovHint(Check:Untyped:D@49, MustGen, loc14, W:SideState, ClobbersExit, bc#34, ExitInvalid)
+  5 12 65:  D@263:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+  6 12 65:  D@244:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#41, ExitValid)
+  7 12 65:  D@262:<!0:->	MovHint(Check:Untyped:D@263, MustGen, loc9, W:SideState, ClobbersExit, bc#41, ExitInvalid)
+  8 12 65:  D@260:<!0:->	CheckNotEmpty(Check:Untyped:D@263, MustGen, Exits, bc#50, ExitValid)
+  9 12 65:  D@243:<!0:->	KillStack(MustGen, loc13, W:Stack(loc13), ClobbersExit, bc#53, ExitValid)
+ 10 12 65:  D@259:<!0:->	MovHint(Check:Untyped:D@89, MustGen, loc13, W:SideState, ClobbersExit, bc#53, ExitInvalid)
+ 11 12 65:  D@242:<!0:->	KillStack(MustGen, loc12, W:Stack(loc12), ClobbersExit, bc#56, ExitValid)
+ 12 12 65:  D@257:<!0:->	MovHint(Check:Untyped:D@92, MustGen, loc12, W:SideState, ClobbersExit, bc#56, ExitInvalid)
+ 13 12 65:  D@241:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#59, ExitValid)
+ 14 12 65:  D@255:<!0:->	MovHint(Check:Untyped:D@60, MustGen, loc11, W:SideState, ClobbersExit, bc#59, ExitInvalid)
+ 15 12 65:  D@252:<!0:->	FilterCallLinkStatus(Check:Untyped:D@263, MustGen, (Function: Object: 0x37730fb3100 with butterfly (nil) (Structure 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]), StructureID: 11607296; Executable: mulwide#DvJRxU:[0x37730ff8720->0x37730ff8640->0x37730fc6080, DFGFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]), W:SideState, bc#62, ExitValid)
+ 16 12 65:  D@248:<!0:->	CheckIsConstant(Check:Cell:D@263, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+ 17 12 65:  D@234:<!0:->	DirectCall(Check:Untyped:Kill:D@263, Check:Untyped:D@49, Check:Untyped:D@89, Check:Untyped:D@92, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+ 18 12 65:  D@233:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+ 19 12 65:  D@240:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#67, ExitValid)
+ 20 12 65:  D@230:<!0:->	MovHint(Check:Untyped:D@84, MustGen, loc9, W:SideState, ClobbersExit, bc#67, ExitInvalid)
+ 21 12 65:  D@226:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+ 22 12 65:  D@222:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@226, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+ 23 12 65:  D@239:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#70, ExitInvalid)
+ 24 12 65:  D@220:<!0:->	MovHint(Int52Rep:D@222<Int52>, MustGen, loc10, W:SideState, ClobbersExit, bc#70, ExitInvalid)
+ 25 12 65:  D@207:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@226, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+ 26 12 65:  D@238:<!0:->	KillStack(MustGen, loc11, W:Stack(loc11), ClobbersExit, bc#76, ExitInvalid)
+ 27 12 65:  D@201:<!0:->	ZombieHint(Check:Int52Rep:D@48<Int52>, MustGen, loc11, W:SideState, ClobbersExit, bc#76, ExitInvalid)
+ 28 12 65:  D@194:< 1:->	ValueToInt32(Int52Rep:Kill:D@222<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 29 12 65:  D@192:< 1:->	ValueToInt32(Int52Rep:Kill:D@207<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 30 12 65:  D@191:< 1:->	ArithBitXor(KnownInt32:Kill:D@194, KnownInt32:Kill:D@192, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+ 31 12 65:  D@237:<!0:->	KillStack(MustGen, loc10, W:Stack(loc10), ClobbersExit, bc#82, ExitInvalid)
+ 32 12 65:  D@189:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc10, W:SideState, ClobbersExit, bc#82, ExitInvalid)
+ 33 12 65:  D@188:< 4:->	ArithBitXor(Int32:Kill:D@84, Int32:Kill:D@191, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+ 34 12 65:  D@223:<!0:->	KillStack(MustGen, loc9, W:Stack(loc9), ClobbersExit, bc#88, ExitInvalid)
+ 35 12 65:  D@186:<!0:->	ZombieHint(Check:Untyped:D@98, MustGen, loc9, W:SideState, ClobbersExit, bc#88, ExitInvalid)
+ 36 12 65:  D@208:<!0:->	KillStack(MustGen, loc7, W:Stack(loc7), ClobbersExit, bc#94, ExitValid)
+ 37 12 65:  D@184:<!0:->	MovHint(Check:Untyped:D@188, MustGen, loc7, W:SideState, ClobbersExit, bc#94, ExitInvalid)
+ 38 12 65:  D@181:<!4:->	ArithAdd(Int32:Kill:D@89, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+ 39 12 65:  D@202:<!0:->	KillStack(MustGen, loc5, W:Stack(loc5), ClobbersExit, bc#97, ExitInvalid)
+ 40 12 65:  D@177:<!0:->	MovHint(Check:Untyped:D@181, MustGen, loc5, W:SideState, ClobbersExit, bc#97, ExitInvalid)
+ 41 12 65:  D@151:<!4:->	ArithAdd(Int32:Kill:D@92, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+ 42 12 65:  D@179:<!0:->	KillStack(MustGen, loc6, W:Stack(loc6), ClobbersExit, bc#100, ExitInvalid)
+ 43 12 65:  D@143:<!0:->	MovHint(Check:Untyped:D@151, MustGen, loc6, W:SideState, ClobbersExit, bc#100, ExitInvalid)
+ 44 12 65:  D@138:<!3:->	ArithAdd(Int32:Kill:D@96, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+ 45 12 65:  D@178:<!0:->	KillStack(MustGen, loc8, W:Stack(loc8), ClobbersExit, bc#103, ExitInvalid)
+ 46 12 65:  D@107:<!0:->	MovHint(Check:Untyped:D@138, MustGen, loc8, W:SideState, ClobbersExit, bc#103, ExitInvalid)
+ 47 12 65:  D@106:< 1:->	CompareLess(Int32:D@138, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+ 48 12 65:  D@105:<!0:->	Branch(KnownBoolean:Kill:D@106, MustGen, T:#11/w:10.000000, F:#8/w:1.000000, W:SideState, bc#106, ExitInvalid)
+    12 65:   States: TakeBoth, StructuresAreWatched
+    12 65:   Live: D@37, D@48<Int52>, D@49, D@60, D@62, D@77, D@98, D@104, D@122, D@138, D@151, D@181, D@188
+    12 65:   Values: D@37=>(BoolInt32, Int32: 0, 2:StructuresAreWatched), D@49=>(OtherObj, TOP, [%CP:JSModuleEnvironment], Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032, 2:StructuresAreWatched), D@60=>(Uint32Array, TOP, [%Dw:Uint32Array], 2:StructuresAreWatched), D@62=>(Int32, 2:StructuresAreWatched), D@77=>(BoolInt32, Int32: 1, 2:StructuresAreWatched), D@104=>(Int32, 2:StructuresAreWatched), D@122=>(NonBoolInt32, Int32: -1, 2:StructuresAreWatched), D@138=>(Int32, 2:StructuresAreWatched), D@151=>(Int32, 2:StructuresAreWatched), D@181=>(Int32, 2:StructuresAreWatched), D@188=>(Int32, 2:StructuresAreWatched)
+
+       65: GC Values:
+       65:     Strong:Cell: 0x37730fc6000 (%Dm:FunctionExecutable), StructureID: 11601584
+       65:     Weak:Object: 0x37730fb30e0 with butterfly (nil) (Structure %Ck:Function), StructureID: 11607296
+       65:     Weak:Object: 0x37730ff01d0 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032
+       65:     Strong:Cell: 0x37730ff41d0 (%D7:SymbolTable), StructureID: 11603376
+       65:     Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure %CP:JSModuleEnvironment), StructureID: 11626032
+       65:     Weak:Object: 0x37730fb3100 with butterfly (nil) (Structure %Ck:Function), StructureID: 11607296
+       65:     Weak:Cell: 0x37730fc6080 (%Dm:FunctionExecutable), StructureID: 11601584
+       65:     Weak:Object: 0x37730855088 with butterfly 0x37730fc8908(base=0x37730fc8700) (Structure %Bw:GlobalObject), StructureID: 11623456
+       65: Desired watchpoints:
+       65:     Watchpoint sets: 0x377306da120
+       65:     Inline watchpoint sets: 0x7f2500b16698, 0x7f2500b11d68, 0x7f2500b16b68
+       65:     SymbolTables: 0x37730ff41d0
+       65:     FunctionExecutables: 0x37730fc6000
+       65:     Buffer views: 
+       65:     Object property conditions: 
+       65: Structures:
+       65:     %Bw:GlobalObject        = 0x7f2500b15c20:[0xb15c20/11623456, GlobalObject, (0/0, 51/64){Object:64, Function:65, Array:66, RegExp:67, Iterator:68, SharedArrayBuffer:69, SuppressedError:70, DisposableStack:71, AsyncDisposableStack:72, String:73, Promise:74, BigInt:75, Symbol:76, Intl:77, Temporal:78, ShadowRealm:79, asyncContext:80, createFIFO:81, requireESM:82, loadEsmIntoCjs:83, internalRequire:84, overridableRequire:85, createUninitializedArrayBuffer:86, resolveSync:87, createInternalModuleById:88, requireCommonJS:89, requireNativeModule:90, createCommonJSModule:91, evaluateCommonJSModule:92, evictIsolationSourceProviderCache:93, Buffer:94, TransformStream:95, TransformStreamDefaultController:96, ReadableByteStreamController:97, ReadableStream:98, ReadableStreamBYOBReader:99, ReadableStreamBYOBRequest:100, ReadableStreamDefaultController:101, ReadableStreamDefaultReader:102, WritableStream:103, WritableStreamDefaultController:104, WritableStreamDefaultWriter:105, AbortSignal:106, self:107, onmessage:108, onerror:109, console:110, Uint32Array:111, Float64Array:112, performance:113, Math:114}, NonArray, ChangePrototype, Proto:0x37730803f08, Dictionary, Leaf (Watched)]
+       65:     %CP:JSModuleEnvironment = 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]
+       65:     %Ck:Function            = 0x7f2500b11d00:[0xb11d00/11607296, Function, (0/0, 0/0){}, NonArray, Unknown, Proto:0x377308108c8, Leaf (Watched)]
+       65:     %D7:SymbolTable         = 0x7f2500b10db0:[0xb10db0/11603376, SymbolTable, (0/0, 0/0){}, NonArray, Unknown, Leaf]
+       65:     %Dm:FunctionExecutable  = 0x7f2500b106b0:[0xb106b0/11601584, FunctionExecutable, (0/0, 0/0){}, NonArray, Unknown, Leaf]
+       65:     %Dw:Uint32Array         = 0x7f2500b16b00:[0xb16b00/11627264, Uint32Array, (0/0, 0/0){}, NonArray, Unknown, Proto:0x37730fd42c0, Leaf (Watched)]
+
+FTL Unwind info for mulwide#DvJRxU:[0x37730ff88e0->0x37730ff8640->0x37730fc6080, FTLFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)]: %rbx at -8
+FTL localsOffset = -1 for stack slot: stack0 at 0x37731d709e0
+Generated FTL code for mulwide#DvJRxU:[0x37730ff88e0->0x37730ff8640->0x37730fc6080, FTLFunctionCall, 292 (DidTryToEnterInLoop) (StrictMode)], instructions size = 292:
+Air BB#0: ; frequency = 1.000000
+asm                 disassembly not available for range 0x7f2677cb6320...0x7f2677cb6346
+b3            Int64 b@13 = FramePointer()
+b3            Int64 b@19 = Load(b@13, offset = 64, ControlDependent|Reads:176)
+Air               Move 64(%rbp), %rax
+asm                 disassembly not available for range 0x7f2677cb6346...0x7f2677cb634a
+b3            Int64 b@16 = Const64(-562949953421310)
+Air               Move $0xfffe000000000002, %rcx
+asm                 disassembly not available for range 0x7f2677cb634a...0x7f2677cb6354
+b3            Int64 b@20 = BitAnd(b@19, $-562949953421310(b@16))
+b3            Void b@22 = Check(b@20:WarmAny, b@19:ColdAny, generator = 0x37731bb1130, ExitsSideways|Reads:Top)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %rax, %rcx, %rax
+asm                 disassembly not available for range 0x7f2677cb6354...0x7f2677cb635d
+DFG      D@119:< 3:->	GetStack(JS|PureInt, NonBoolInt32, arg1, machine:arg1, FlushedJSValue, R:Stack(arg1), bc#0, ExitValid)
+b3            Int64 b@13 = FramePointer()
+b3            Int64 b@39 = Load(b@13, offset = 48, ControlDependent|Reads:178, D@119)
+Air               Move 48(%rbp), %rcx
+asm                 disassembly not available for range 0x7f2677cb635d...0x7f2677cb6361
+DFG      D@176:< 3:->	GetStack(JS|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedJSValue, R:Stack(arg2), bc#0, ExitValid)
+b3            Int64 b@13 = FramePointer()
+b3            Int64 b@42 = Load(b@13, offset = 56, ControlDependent|Reads:177, D@176)
+Air               Move 56(%rbp), %rdx
+asm                 disassembly not available for range 0x7f2677cb6361...0x7f2677cb6365
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@53:<!0:->	CheckStructure(Cell:D@40, MustGen, [0x7f2500b16b00:[0xb16b00/11627264, Uint32Array, (0/0, 0/0){}, NonArray, Unknown, Proto:0x37730fd42c0, Leaf (Watched)]], R:JSCell_structureID, Exits, bc#0, ExitValid)
+b3            Int32 b@46 = Load(b@19, ControlDependent|Reads:1, D@53)
+b3            Int32 b@47 = Const32(11627264, D@53)
+b3            Int32 b@48 = NotEqual(b@46, $11627264(b@47), D@53)
+b3            Void b@49 = Check(b@48:WarmAny, b@19:ColdAny, generator = 0x37731bb10e0, ExitsSideways|Reads:Top, D@53)
+Air               Patch &Branch32(3,SameAsRep)1, NotEqual, (%rax), $11627264, %rax
+asm                 disassembly not available for range 0x7f2677cb6365...0x7f2677cb6371
+DFG       D@19:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#0, ExitValid)
+b3            Void b@50 = Patchpoint(generator = 0x37731d31a80, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@19)
+Air               Patch &Patchpoint0
+asm                 disassembly not available for range 0x7f2677cb6371...0x7f2677cb6371
+b3            Int64 b@15 = Const64(-562949953421312)
+Air               Move $0xfffe000000000000, %rsi
+asm                 disassembly not available for range 0x7f2677cb6371...0x7f2677cb637b
+DFG       D@50:<!0:->	Check(Check:Int32:D@119, MustGen, Exits, bc#28, ExitValid)
+b3            Int32 b@51 = Below(b@39, $-562949953421312(b@15), D@50)
+b3            Void b@52 = Check(b@51:WarmAny, b@39:ColdAny, generator = 0x37731bb0730, ExitsSideways|Reads:Top, D@50)
+Air               Patch &Branch64(3,SameAsRep)2, Below, %rcx, %rsi, %rcx
+asm                 disassembly not available for range 0x7f2677cb637b...0x7f2677cb6384
+DFG       D@46:< 2:->	UInt32ToNumber(Int32:Kill:D@119, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#32, ExitValid)
+b3            Int32 b@53 = Trunc(b@39, D@50)
+b3            Int64 b@54 = ZExt32(b@53, D@46<Int52>)
+Air               Move32 %rcx, %rdi
+asm                 disassembly not available for range 0x7f2677cb6384...0x7f2677cb6386
+DFG       D@49:<!0:->	Check(Check:Int32:D@176, MustGen, Exits, bc#36, ExitValid)
+b3            Int32 b@55 = Below(b@42, $-562949953421312(b@15), D@49)
+b3            Void b@56 = Check(b@55:WarmAny, b@42:ColdAny, b@54:ColdAny, generator = 0x37731bb0fa0, ExitsSideways|Reads:Top, D@49)
+Air               Patch &Branch64(3,SameAsRep)2, Below, %rdx, %rsi, %rdx, %rdi
+asm                 disassembly not available for range 0x7f2677cb6386...0x7f2677cb638f
+DFG       D@55:< 2:->	UInt32ToNumber(Int32:Kill:D@176, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#40, ExitValid)
+b3            Int32 b@57 = Trunc(b@42, D@49)
+b3            Int64 b@58 = ZExt32(b@57, D@55<Int52>)
+Air               Move32 %rdx, %rsi
+asm                 disassembly not available for range 0x7f2677cb638f...0x7f2677cb6391
+DFG      D@151:< 3:->	ValueToInt32(Int52Rep:Kill:D@46<Int52>, Int32|PureInt|UseAsInt, Int32, bc#44, ExitValid)
+DFG       D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+DFG       D@60:< 2:->	ArithBitURShift(KnownInt32:D@151, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#44, ExitValid)
+b3            Int32 b@53 = Trunc(b@39, D@50)
+b3            Int32 b@157 = Const32(16, D@59)
+b3            Int32 b@63 = ZShr(b@53, $16(b@157), D@60)
+Air               Move32 %rcx, %r8
+asm                 disassembly not available for range 0x7f2677cb6391...0x7f2677cb6394
+Air               Urshift32 $16, %r8
+asm                 disassembly not available for range 0x7f2677cb6394...0x7f2677cb6398
+DFG      D@151:< 3:->	ValueToInt32(Int52Rep:Kill:D@46<Int52>, Int32|PureInt|UseAsInt, Int32, bc#44, ExitValid)
+DFG       D@71:< 3:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, NonBoolInt32, Int32: 65535, bc#0, ExitValid)
+DFG       D@75:< 3:->	ArithBitAnd(KnownInt32:D@151, Int32:D@71, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#71, ExitValid)
+b3            Int32 b@53 = Trunc(b@39, D@50)
+b3            Int32 b@64 = Const32(65535, D@71)
+b3            Int32 b@65 = BitAnd(b@53, $65535(b@64), D@75)
+Air               ZeroExtend16To32 %rcx, %r9
+asm                 disassembly not available for range 0x7f2677cb6398...0x7f2677cb639c
+DFG      D@146:< 3:->	ValueToInt32(Int52Rep:Kill:D@55<Int52>, Int32|PureInt|UseAsInt, Int32, bc#77, ExitValid)
+DFG       D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+DFG       D@78:< 3:->	ArithBitURShift(KnownInt32:D@146, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#77, ExitValid)
+b3            Int32 b@57 = Trunc(b@42, D@49)
+b3            Int32 b@157 = Const32(16, D@59)
+b3            Int32 b@70 = ZShr(b@57, $16(b@157), D@78)
+Air               Move32 %rdx, %r10
+asm                 disassembly not available for range 0x7f2677cb639c...0x7f2677cb639f
+Air               Urshift32 $16, %r10
+asm                 disassembly not available for range 0x7f2677cb639f...0x7f2677cb63a3
+DFG      D@146:< 3:->	ValueToInt32(Int52Rep:Kill:D@55<Int52>, Int32|PureInt|UseAsInt, Int32, bc#77, ExitValid)
+DFG       D@71:< 3:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, NonBoolInt32, Int32: 65535, bc#0, ExitValid)
+DFG       D@93:< 3:->	ArithBitAnd(KnownInt32:D@146, Int32:D@71, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#104, ExitValid)
+b3            Int32 b@57 = Trunc(b@42, D@49)
+b3            Int32 b@64 = Const32(65535, D@71)
+b3            Int32 b@72 = BitAnd(b@57, $65535(b@64), D@93)
+Air               ZeroExtend16To32 %rdx, %r11
+asm                 disassembly not available for range 0x7f2677cb63a3...0x7f2677cb63a7
+DFG       D@96:< 1:->	ArithMul(Int32:D@93, Int32:D@75, Number|PureInt|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, Int32, Unchecked, bc#110, ExitValid)
+b3            Int32 b@73 = Mul(b@65, b@72, D@96)
+Air               Mul32 %r9, %r11, %rbx
+asm                 disassembly not available for range 0x7f2677cb63a7...0x7f2677cb63ae
+DFG       D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+DFG       D@99:< 2:->	ArithBitURShift(Int32:Kill:D@96, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#116, ExitValid)
+b3            Int32 b@157 = Const32(16, D@59)
+b3            Int32 b@77 = ZShr(b@73, $16(b@157), D@99)
+Air               Urshift32 $16, %rbx
+asm                 disassembly not available for range 0x7f2677cb63ae...0x7f2677cb63b1
+DFG      D@107:< 2:->	Int52Rep(Int32:Kill:D@60, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#124, ExitValid)
+b3            Int64 b@78 = SExt32(b@63, D@107<Int52>)
+Air               SignExtend32To64 %r8, %r8
+asm                 disassembly not available for range 0x7f2677cb63b1...0x7f2677cb63b4
+DFG      D@104:< 1:->	Int52Rep(Int32:Kill:D@93, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#124, ExitValid)
+DFG      D@105:<!2:->	ArithMul(Int52Rep:D@107<Int52>, Int52Rep:Kill:D@104<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#124, ExitValid)
+b3            Int64 b@151 = ZExt32(b@72, D@104<Int52>)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@82 = Shl(b@151, $12(b@81), D@105<Int52>)
+Air               Lshift64 $12, %r11
+asm                 disassembly not available for range 0x7f2677cb63b4...0x7f2677cb63b8
+b3            Int64 b@150 = Mul(b@78, b@82, D@105<Int52>)
+Air               Mul64 %r8, %r11, %r11
+asm                 disassembly not available for range 0x7f2677cb63b8...0x7f2677cb63bc
+DFG       D@98:< 1:->	Int52Rep(Int32:Kill:D@99, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#130, ExitValid)
+b3            Int64 b@84 = SExt32(b@77, D@98<Int52>)
+Air               SignExtend32To64 %rbx, %rbx
+asm                 disassembly not available for range 0x7f2677cb63bc...0x7f2677cb63bf
+DFG      D@108:<!1:->	ArithAdd(Int52Rep:Kill:D@105<Int52>, Int52Rep:Kill:D@98<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#130, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@87 = Shl(b@84, $12(b@81), D@108<Int52>)
+Air               Lshift64 $12, %rbx
+asm                 disassembly not available for range 0x7f2677cb63bf...0x7f2677cb63c3
+b3            Int64 b@145 = Add(b@87, b@150, D@108<Int52>)
+Air               Add64 %rbx, %r11, %r11
+asm                 disassembly not available for range 0x7f2677cb63c3...0x7f2677cb63c6
+DFG      D@140:< 2:->	ValueToInt32(Int52Rep:Kill:D@108<Int52>, Int32|PureInt|UseAsInt, Int32, bc#136, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@91 = SShr(b@145, $12(b@81), D@140)
+Air               Rshift64 $12, %r11
+asm                 disassembly not available for range 0x7f2677cb63c6...0x7f2677cb63ca
+DFG       D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+DFG      D@117:< 2:->	ArithBitURShift(Int32:D@140, Int32:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#144, ExitValid)
+b3            Int32 b@92 = Trunc(b@91, D@140)
+b3            Int32 b@157 = Const32(16, D@59)
+b3            Int32 b@96 = ZShr(b@92, $16(b@157), D@117)
+Air               Move32 %r11, %rbx
+asm                 disassembly not available for range 0x7f2677cb63ca...0x7f2677cb63cd
+Air               Urshift32 $16, %rbx
+asm                 disassembly not available for range 0x7f2677cb63cd...0x7f2677cb63d0
+DFG       D@71:< 3:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, NonBoolInt32, Int32: 65535, bc#0, ExitValid)
+DFG      D@132:< 1:->	ArithBitAnd(Int32:Kill:D@140, Int32:Kill:D@71, Int32|PureInt|NeedsNaNOrInfinity|UseAsInt, Int32, bc#171, ExitValid)
+b3            Int32 b@92 = Trunc(b@91, D@140)
+b3            Int32 b@64 = Const32(65535, D@71)
+b3            Int32 b@98 = BitAnd(b@92, $65535(b@64), D@132)
+Air               ZeroExtend16To32 %r11, %r11
+asm                 disassembly not available for range 0x7f2677cb63d0...0x7f2677cb63d4
+DFG      D@135:< 1:->	ArithMul(Int32:Kill:D@75, Int32:D@78, Number|PureInt|NeedsNaNOrInfinity|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, Int32, Unchecked, bc#177, ExitValid)
+b3            Int32 b@99 = Mul(b@65, b@70, D@135)
+Air               Mul32 %r9, %r10, %r9
+asm                 disassembly not available for range 0x7f2677cb63d4...0x7f2677cb63d8
+DFG      D@138:<!1:->	ArithAdd(Int32:Kill:D@132, Int32:Kill:D@135, JS|MustGen|PureInt|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, Int32, Unchecked, bc#183, ExitValid)
+b3            Int32 b@100 = Add(b@98, b@99, D@138)
+Air               Add32 %r11, %r9, %r9
+asm                 disassembly not available for range 0x7f2677cb63d8...0x7f2677cb63db
+DFG       D@59:< 5:->	JSConstant(JS|PureInt|UseAsInt, NonBoolInt32, Int32: 16, bc#0, ExitValid)
+DFG      D@141:< 2:->	ArithBitURShift(Int32:Kill:D@138, Int32:Kill:D@59, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#189, ExitValid)
+b3            Int32 b@157 = Const32(16, D@59)
+b3            Int32 b@104 = ZShr(b@100, $16(b@157), D@141)
+Air               Urshift32 $16, %r9
+asm                 disassembly not available for range 0x7f2677cb63db...0x7f2677cb63df
+DFG       D@87:< 1:->	Int52Rep(Int32:Kill:D@78, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#203, ExitValid)
+b3            Int64 b@105 = SExt32(b@70, D@87<Int52>)
+Air               SignExtend32To64 %r10, %r10
+asm                 disassembly not available for range 0x7f2677cb63df...0x7f2677cb63e2
+DFG      D@152:<!2:->	ArithMul(Int52Rep:Kill:D@107<Int52>, Int52Rep:Kill:D@87<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|MayNegZeroInBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#203, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@108 = Shl(b@105, $12(b@81), D@152<Int52>)
+Air               Lshift64 $12, %r10
+asm                 disassembly not available for range 0x7f2677cb63e2...0x7f2677cb63e6
+b3            Int64 b@139 = Mul(b@78, b@108, D@152<Int52>)
+Air               Mul64 %r8, %r10, %r8
+asm                 disassembly not available for range 0x7f2677cb63e6...0x7f2677cb63ea
+DFG       D@80:< 1:->	Int52Rep(Int32:Kill:D@117, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#209, ExitValid)
+b3            Int64 b@110 = SExt32(b@96, D@80<Int52>)
+Air               SignExtend32To64 %rbx, %r10
+asm                 disassembly not available for range 0x7f2677cb63ea...0x7f2677cb63ed
+DFG      D@155:<!2:->	ArithAdd(Int52Rep:Kill:D@152<Int52>, Int52Rep:Kill:D@80<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#209, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@113 = Shl(b@110, $12(b@81), D@155<Int52>)
+Air               Lshift64 $12, %r10
+asm                 disassembly not available for range 0x7f2677cb63ed...0x7f2677cb63f1
+b3            Int64 b@138 = Add(b@113, b@139, D@155<Int52>)
+Air               Add64 %r10, %r8, %r8
+asm                 disassembly not available for range 0x7f2677cb63f1...0x7f2677cb63f4
+DFG       D@73:< 1:->	Int52Rep(Int32:Kill:D@141, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsInt, Int32, bc#215, ExitValid)
+b3            Int64 b@115 = SExt32(b@104, D@73<Int52>)
+Air               SignExtend32To64 %r9, %r9
+asm                 disassembly not available for range 0x7f2677cb63f4...0x7f2677cb63f7
+DFG      D@158:<!1:->	ArithAdd(Int52Rep:Kill:D@155<Int52>, Int52Rep:Kill:D@73<Int52>, Int52|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayHaveDoubleResult|MayOverflowInt32InBaseline|UseAsInt, BoolInt32|NonBoolInt32|Int52Any, CheckOverflow, Exits, bc#215, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@118 = Shl(b@115, $12(b@81), D@158<Int52>)
+Air               Lshift64 $12, %r9
+asm                 disassembly not available for range 0x7f2677cb63f7...0x7f2677cb63fb
+b3            Int64 b@120 = Add(b@118, b@138, D@158<Int52>)
+Air               Add64 %r9, %r8, %r8
+asm                 disassembly not available for range 0x7f2677cb63fb...0x7f2677cb63fe
+DFG      D@137:< 2:->	ValueToInt32(Int52Rep:Kill:D@158<Int52>, Int32|PureInt|UseAsInt, Int32, bc#221, ExitValid)
+b3            Int32 b@81 = Const32(12, D@105<Int52>)
+b3            Int64 b@122 = SShr(b@120, $12(b@81), D@137)
+Air               Rshift64 $12, %r8
+asm                 disassembly not available for range 0x7f2677cb63fe...0x7f2677cb6402
+DFG      D@164:< 2:->	UInt32ToNumber(Int32:Kill:D@137, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#225, ExitValid)
+b3            Int32 b@123 = Trunc(b@122, D@137)
+b3            Int64 b@124 = ZExt32(b@123, D@164<Int52>)
+Air               Move32 %r8, %r9
+asm                 disassembly not available for range 0x7f2677cb6402...0x7f2677cb6405
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@130:< 2:->	GetIndexedPropertyStorage(KnownCell:D@40, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, bc#229, ExitValid)
+b3            Int64 b@127 = Load(b@19, offset = 16, ControlDependent|Reads:44, D@130)
+Air               Move 16(%rax), %r10
+asm                 disassembly not available for range 0x7f2677cb6405...0x7f2677cb6409
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG        D@2:< 1:->	GetUndetachedTypeArrayLength(KnownCell:D@40, Int32|PureInt, Int32, Uint32Array+NonArray+InBounds+AsIs+Write, Exits, bc#229, ExitValid)
+b3            Int64 b@130 = Load(b@19, offset = 24, ControlDependent|Reads:42, D@2)
+Air               Move 24(%rax), %r11
+asm                 disassembly not available for range 0x7f2677cb6409...0x7f2677cb640d
+b3            Int64 b@131 = Const64(2147483647, D@2)
+b3            Int32 b@132 = Above(b@130, $2147483647(b@131), D@2)
+b3            Void b@133 = Check(b@132:WarmAny, b@54:ColdAny, b@58:ColdAny, b@19:ColdAny, b@124:ColdAny, generator = 0x37731bb1630, ExitsSideways|Reads:Top, D@2)
+Air               Patch &Branch64(3,SameAsRep)2, Above, %r11, $2147483647, %rdi, %rsi, %rax, %r9
+asm                 disassembly not available for range 0x7f2677cb640d...0x7f2677cb641a
+DFG      D@170:< 3:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@198:<!2:->	CheckInBounds(Int32:D@170, Int32:Kill:D@2, JS|MustGen|PureInt, Exits, bc#229, ExitValid)
+b3            Int32 b@134 = Trunc(b@130, D@2)
+b3            Int32 b@135 = Const32(1, D@170)
+b3            Int32 b@116 = BelowEqual(b@134, $1(b@135), D@198)
+b3            Void b@137 = Check(b@116:WarmAny, b@54:ColdAny, b@58:ColdAny, b@19:ColdAny, b@124:ColdAny, generator = 0x37731bb1310, ExitsSideways|Reads:Top, D@198)
+Air               Patch &Branch32(3,SameAsRep)1, BelowOrEqual, %r11, $1, %rdi, %rsi, %rax, %r9
+asm                 disassembly not available for range 0x7f2677cb641a...0x7f2677cb6424
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@41:< 2:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG      D@167:<!0:->	PutByVal(KnownCell:D@40, Int32:Kill:D@41, Int52Rep:Kill:D@164<Int52>, KnownStorage:D@130, Check:Untyped:D@198, MustGen|VarArgs, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, W:TypedArrayProperties, ClobbersExit, bc#229, ExitValid)
+b3            Int32 b@123 = Trunc(b@122, D@137)
+b3            Void b@146 = Store(b@123, b@127, ControlDependent|Writes:0, D@167)
+Air               Move32 %r8, (%r10)
+asm                 disassembly not available for range 0x7f2677cb6424...0x7f2677cb6427
+b3            Void b@147 = Patchpoint(b@19:ColdAny, generator = 0x37731e40460, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@167)
+Air               Patch &Patchpoint0, %rax
+asm                 disassembly not available for range 0x7f2677cb6427...0x7f2677cb6427
+DFG      D@146:< 3:->	ValueToInt32(Int52Rep:Kill:D@55<Int52>, Int32|PureInt|UseAsInt, Int32, bc#77, ExitValid)
+DFG      D@151:< 3:->	ValueToInt32(Int52Rep:Kill:D@46<Int52>, Int32|PureInt|UseAsInt, Int32, bc#44, ExitValid)
+DFG      D@196:< 2:->	ArithMul(Int32:Kill:D@146, Int32:Kill:D@151, Int32|PureNum|UseAsInt, Int32, Unchecked, bc#269, ExitValid)
+b3            Int32 b@53 = Trunc(b@39, D@50)
+b3            Int32 b@57 = Trunc(b@42, D@49)
+b3            Int32 b@148 = Mul(b@53, b@57, D@196)
+Air               Mul32 %rcx, %rdx, %rcx
+asm                 disassembly not available for range 0x7f2677cb6427...0x7f2677cb642a
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@170:< 3:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@169:< 1:->	UInt32ToNumber(Int32:Kill:D@196, Int52|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|MayOverflowInt32InBaseline, BoolInt32|NonBoolInt32|Int52Any, DoOverflow, Exits, bc#280, ExitValid)
+DFG      D@163:<!0:->	PutByVal(KnownCell:D@40, Int32:Kill:D@170, Int52Rep:Kill:D@169<Int52>, KnownStorage:Kill:D@130, Check:Untyped:Kill:D@198, MustGen|VarArgs, Uint32Array+OriginalNonArray+InBounds+AsIs+Write, R:MiscFields, W:TypedArrayProperties, ClobbersExit, bc#284, ExitValid)
+b3            Void b@158 = Store(b@148, b@127, offset = 4, ControlDependent|Writes:0, D@163)
+Air               Move32 %rcx, 4(%r10)
+asm                 disassembly not available for range 0x7f2677cb642a...0x7f2677cb642e
+b3            Void b@159 = Patchpoint(b@19:ColdAny, generator = 0x37731e40470, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@163)
+Air               Patch &Patchpoint0, %rax
+asm                 disassembly not available for range 0x7f2677cb642e...0x7f2677cb642e
+DFG       D@40:< 9:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@160:<!0:->	Return(Check:Untyped:Kill:D@40, MustGen, W:SideState, Exits, bc#290, ExitValid)
+b3            Void b@160 = Return(b@19, Terminal, D@160)
+Air               Ret64 %rax
+asm                 disassembly not available for range 0x7f2677cb642e...0x7f2677cb6437
+Air # Late paths
+asm                 disassembly not available for range 0x7f2677cb6437...0x7f2677cb645a
+Air # Remaining
+asm                 disassembly not available for range 0x7f2677cb645a...0x7f2677cb64c0
+FTL Unwind info for runRound#EGYmxQ:[0x37730ff89c0->0x37730ff8560->0x37730fc6000, FTLFunctionCall, 112 (DidTryToEnterInLoop) (StrictMode)]: %rbx at -48, %r12 at -40, %r13 at -32, %r14 at -24, %r15 at -16
+FTL localsOffset = -7 for stack slot: stack0 at 0x37731e80400
+Generated FTL code for runRound#EGYmxQ:[0x37730ff89c0->0x37730ff8560->0x37730fc6000, FTLFunctionCall, 112 (DidTryToEnterInLoop) (StrictMode)], instructions size = 112:
+Air BB#0: ; frequency = 1.000000
+asm                 disassembly not available for range 0x7f2637cbcfa0...0x7f2637cbcfd9
+b3            Int64 b@18 = FramePointer()
+b3            Int64 b@24 = Load(b@18, offset = 64, ControlDependent|Reads:176)
+Air               Move 64(%rbp), %r12
+asm                 disassembly not available for range 0x7f2637cbcfd9...0x7f2637cbcfdd
+b3            Int64 b@21 = Const64(-562949953421310)
+Air               Move $0xfffe000000000002, %r13
+asm                 disassembly not available for range 0x7f2637cbcfdd...0x7f2637cbcfe7
+b3            Int64 b@25 = BitAnd(b@24, $-562949953421310(b@21))
+b3            Void b@27 = Check(b@25:WarmAny, b@24:ColdAny, generator = 0x37731f00d70, ExitsSideways|Reads:Top)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %r12, %r13, %r12
+asm                 disassembly not available for range 0x7f2637cbcfe7...0x7f2637cbcff0
+b3            Int64 b@18 = FramePointer()
+b3            Int64 b@30 = Load(b@18, offset = 56, ControlDependent|Reads:177)
+Air               Move 56(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbcff0...0x7f2637cbcff4
+Air               Move %rax, -8(%rbp)
+asm                 disassembly not available for range 0x7f2637cbcff4...0x7f2637cbcff8
+b3            Int64 b@20 = Const64(-562949953421312)
+Air               Add64 $-2, %r13, %rbx
+asm                 disassembly not available for range 0x7f2637cbcff8...0x7f2637cbcffc
+b3            Int32 b@31 = Below(b@30, $-562949953421312(b@20))
+b3            Void b@32 = Check(b@31:WarmAny, b@30:ColdAny, generator = 0x37731f00dc0, ExitsSideways|Reads:Top)
+Air               Patch &Branch64(3,SameAsRep)2, Below, %rax, %rbx, %rax
+asm                 disassembly not available for range 0x7f2637cbcffc...0x7f2637cbd005
+b3            Int64 b@18 = FramePointer()
+b3            Int64 b@35 = Load(b@18, offset = 48, ControlDependent|Reads:178)
+Air               Move 48(%rbp), %rsi
+asm                 disassembly not available for range 0x7f2637cbd005...0x7f2637cbd009
+b3            Int32 b@36 = Below(b@35, $-562949953421312(b@20))
+b3            Void b@37 = Check(b@36:WarmAny, b@35:ColdAny, generator = 0x37731f00cd0, ExitsSideways|Reads:Top)
+Air               Patch &Branch64(3,SameAsRep)2, Below, %rsi, %rbx, %rsi
+asm                 disassembly not available for range 0x7f2637cbd009...0x7f2637cbd012
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@139:<!0:->	CheckStructure(Cell:D@60, MustGen, [0x7f2500b16b00:[0xb16b00/11627264, Uint32Array, (0/0, 0/0){}, NonArray, Unknown, Proto:0x37730fd42c0, Leaf (Watched)]], R:JSCell_structureID, Exits, bc#0, ExitValid)
+b3            Int32 b@55 = Load(b@24, ControlDependent|Reads:1, D@139)
+b3            Int32 b@56 = Const32(11627264, D@139)
+b3            Int32 b@57 = NotEqual(b@55, $11627264(b@56), D@139)
+b3            Void b@58 = Check(b@57:WarmAny, b@24:ColdAny, generator = 0x37731f00370, ExitsSideways|Reads:Top, D@139)
+Air               Patch &Branch32(3,SameAsRep)1, NotEqual, (%r12), $11627264, %r12
+asm                 disassembly not available for range 0x7f2637cbd012...0x7f2637cbd020
+DFG       D@19:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#0, ExitValid)
+b3            Void b@59 = Patchpoint(generator = 0x37731f41480, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@19)
+Air               Patch &Patchpoint0
+asm                 disassembly not available for range 0x7f2637cbd020...0x7f2637cbd020
+DFG       D@63:< 2:->	GetStack(JS|PureInt, Int32, arg1, machine:arg1, FlushedInt32, R:Stack(arg1), bc#0, ExitValid)
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG       D@30:< 2:->	ArithBitXor(Int32:D@63, KnownInt32:D@122, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#10, ExitValid)
+b3            Int32 b@192 = Trunc(b@35, D@63)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@61 = BitXor(b@192, $-1(b@60), D@30)
+Air               Move32 %rsi, %rdi
+asm                 disassembly not available for range 0x7f2637cbd020...0x7f2637cbd022
+Air               Not32 %rdi
+asm                 disassembly not available for range 0x7f2637cbd022...0x7f2637cbd024
+DFG       D@63:< 2:->	GetStack(JS|PureInt, Int32, arg1, machine:arg1, FlushedInt32, R:Stack(arg1), bc#0, ExitValid)
+DFG      D@123:< 1:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1431655766, bc#0, ExitValid)
+DFG       D@34:< 2:->	ArithBitXor(Int32:Kill:D@63, KnownInt32:Kill:D@123, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#16, ExitValid)
+b3            Int32 b@192 = Trunc(b@35, D@63)
+b3            Int32 b@62 = Const32(-1431655766, D@123)
+b3            Int32 b@63 = BitXor(b@192, $-1431655766(b@62), D@34)
+Air               Xor32 $-1431655766, %rsi
+asm                 disassembly not available for range 0x7f2637cbd024...0x7f2637cbd02a
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG       D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+DFG       D@43:< 1:->	CompareLess(Int32:D@37, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#28, ExitValid)
+DFG       D@44:<!0:->	Branch(KnownBoolean:Kill:D@43, MustGen, T:#1/w:10.000000, F:#4/w:1.000000, W:SideState, bc#28, ExitInvalid)
+b3            Int32 b@189 = Trunc(b@30, D@62)
+b3            Int32 b@64 = Const32(0, D@37)
+b3            Int32 b@182 = GreaterThan(b@189, $0(b@64), D@43)
+b3            Void b@66 = Branch(b@182, Terminal, D@44)
+Air               Branch32 LessThanOrEqual, %rax, $0
+asm                 disassembly not available for range 0x7f2637cbd02a...0x7f2637cbd033
+Air   Successors: #7, #1
+Air BB#1: ; frequency = 10.000000
+Air   Predecessors: #0
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG       D@83:< 1:->	Upsilon(KnownInt32:D@37, ^55, W:SideState, bc#32, ExitValid)
+b3            Int32 b@64 = Const32(0, D@37)
+b3            Void b@76 = Upsilon($0(b@64), ^12, WritesLocalState, D@83)
+Air               Move $0, %r15
+asm                 disassembly not available for range 0x7f2637cbd033...0x7f2637cbd036
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG       D@86:< 1:->	Upsilon(KnownInt32:D@37, ^42, W:SideState, bc#32, ExitValid)
+b3            Int32 b@64 = Const32(0, D@37)
+b3            Void b@78 = Upsilon($0(b@64), ^11, WritesLocalState, D@86)
+Air               Move $0, %r14
+asm                 disassembly not available for range 0x7f2637cbd036...0x7f2637cbd039
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@102:< 1:->	GetUndetachedTypeArrayLength(KnownCell:D@60, Int32|PureInt, Int32, Uint32Array+NonArray+InBounds+AsIs+Read, Exits, bc#70, exit: bc#32, ExitValid)
+b3            Int64 b@81 = Load(b@24, offset = 24, ControlDependent|Reads:42, D@102)
+Air               Move 24(%r12), %rax
+asm                 disassembly not available for range 0x7f2637cbd039...0x7f2637cbd03e
+b3            Int64 b@180 = Const64(2147483647, D@102)
+b3            Int32 b@83 = Above(b@81, $2147483647(b@180), D@102)
+b3            Void b@84 = Check(b@83:WarmAny, b@61:ColdAny, b@63:ColdAny, generator = 0x37731f001e0, ExitsSideways|Reads:Top, D@102)
+Air               Patch &Branch64(3,SameAsRep)2, Above, %rax, $2147483647, %rdi, %rsi
+asm                 disassembly not available for range 0x7f2637cbd03e...0x7f2637cbd04a
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@104:<!8:->	CheckInBounds(Int32:D@77, Int32:Kill:D@102, JS|MustGen|PureInt, Exits, bc#70, exit: bc#32, ExitValid)
+b3            Int32 b@85 = Trunc(b@81, D@102)
+b3            Int32 b@179 = Const32(1, D@77)
+b3            Int32 b@173 = BelowEqual(b@85, $1(b@179), D@104)
+b3            Void b@88 = Check(b@173:WarmAny, b@61:ColdAny, b@63:ColdAny, generator = 0x37731f00190, ExitsSideways|Reads:Top, D@104)
+Air               Patch &Branch32(3,SameAsRep)1, BelowOrEqual, %rax, $1, %rdi, %rsi
+asm                 disassembly not available for range 0x7f2637cbd04a...0x7f2637cbd053
+DFG      D@141:<!0:->	Jump(MustGen, T:#3, W:SideState, bc#32, ExitValid)
+b3            Void b@89 = Jump(Terminal, D@141)
+Air               Jump 
+Air   Successors: #2
+Air BB#2: ; frequency = 10.000000
+Air   Predecessors: #1, #5
+DFG       D@46:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Void b@90 = Patchpoint(b@14:ColdAny, b@13:ColdAny, b@12:ColdAny, b@11:ColdAny, generator = 0x37731f417c0, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@46)
+Air               Patch &Patchpoint0, %rdi, %rsi, %r15, %r14
+asm                 disassembly not available for range 0x7f2637cbd053...0x7f2637cbd053
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG       D@53:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int64 b@94 = Load($3810457760000(b@171), offset = 250032, ControlDependent|Reads:163, D@53)
+Air               Move $0x37730fb3100, %rax
+asm                 disassembly not available for range 0x7f2637cbd053...0x7f2637cbd05d
+Air               Move 250032(%rax), %rax
+asm                 disassembly not available for range 0x7f2637cbd05d...0x7f2637cbd064
+DFG       D@56:<!0:->	CheckNotEmpty(Check:Untyped:D@53, MustGen, Exits, bc#50, ExitValid)
+b3            Int64 b@2 = Const64(0)
+b3            Int32 b@95 = Equal(b@94, $0(b@2), D@56)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Void b@96 = Check(b@95:WarmAny, b@14:ColdAny, b@13:ColdAny, b@12:ColdAny, b@11:ColdAny, b@94:ColdAny, generator = 0x37731f00280, ExitsSideways|Reads:Top, D@56)
+Air               Patch &BranchTest64(3,SameAsRep)3, Zero, %rax, $-1, %rdi, %rsi, %r15, %r14, %rax
+asm                 disassembly not available for range 0x7f2637cbd064...0x7f2637cbd06d
+DFG       D@67:<!0:->	CheckIsConstant(Check:Cell:D@53, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+b3            Int64 b@97 = BitAnd(b@94, $-562949953421310(b@21), D@67)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Void b@99 = Check(b@97:WarmAny, b@94:ColdAny, b@14:ColdAny, b@13:ColdAny, b@12:ColdAny, b@11:ColdAny, b@94:ColdAny, b@24:ColdAny, b@13:ColdAny, b@14:ColdAny, generator = 0x37731f002d0, ExitsSideways|Reads:Top, D@67)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %rax, %r13, %rax, %rdi, %rsi, %r15, %r14, %rax, %r12, %rsi, %rdi
+asm                 disassembly not available for range 0x7f2637cbd06d...0x7f2637cbd076
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int32 b@101 = NotEqual(b@94, $3810457760000(b@171), D@67)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Void b@102 = Check(b@101:WarmAny, b@94:ColdAny, b@14:ColdAny, b@13:ColdAny, b@12:ColdAny, b@11:ColdAny, b@94:ColdAny, b@24:ColdAny, b@13:ColdAny, b@14:ColdAny, generator = 0x37731f00c30, ExitsSideways|Reads:Top, D@67)
+Air               Move $0x37730fb3100, %rcx
+asm                 disassembly not available for range 0x7f2637cbd076...0x7f2637cbd080
+Air               Patch &Branch64(3,SameAsRep)2, NotEqual, %rax, %rcx, %rax, %rdi, %rsi, %r15, %r14, %rax, %r12, %rsi, %rdi
+asm                 disassembly not available for range 0x7f2637cbd080...0x7f2637cbd089
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG       D@59:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG       D@57:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@69:<!0:->	DirectCall(Check:Untyped:Kill:D@53, Check:Untyped:D@49, Check:Untyped:D@59, Check:Untyped:D@57, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int64 b@105 = ZExt32(b@14, D@69)
+Air               Move32 %rdi, %rcx
+asm                 disassembly not available for range 0x7f2637cbd089...0x7f2637cbd08b
+b3            Int64 b@106 = Add(b@105, $-562949953421312(b@20), D@69)
+Air               Add64 %rcx, %rbx, %rcx
+asm                 disassembly not available for range 0x7f2637cbd08b...0x7f2637cbd08e
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int64 b@107 = ZExt32(b@13, D@69)
+Air               Move32 %rsi, %rdx
+asm                 disassembly not available for range 0x7f2637cbd08e...0x7f2637cbd090
+b3            Int64 b@108 = Add(b@107, $-562949953421312(b@20), D@69)
+Air               Add64 %rdx, %rbx, %rdx
+asm                 disassembly not available for range 0x7f2637cbd090...0x7f2637cbd093
+b3            Int32 b@170 = Const32(4, D@69)
+b3            Int64 b@148 = Const64(3810458009984, D@49)
+b3            Int64 b@109 = Patchpoint(b@94:SomeRegister, b@94:StackArgument(8), $4(b@170):StackArgument(16), $3810458009984(b@148):StackArgument(24), b@106:StackArgument(32), b@108:StackArgument(40), b@24:StackArgument(48), generator = 0x3773208ea10, resultConstraints = Register(%rax), ExitsSideways|ControlDependent|WritesPinned|ReadsPinned|Fence|Writes:Top|Reads:Top, D@69)
+Air               Move %rax, -184(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd093...0x7f2637cbd09a
+Air               Move32 $4, -176(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd09a...0x7f2637cbd0a4
+Air               Move $0x37730ff0180, %r8
+asm                 disassembly not available for range 0x7f2637cbd0a4...0x7f2637cbd0ae
+Air               Move %r8, -168(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0ae...0x7f2637cbd0b5
+Air               Move %rcx, -160(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0b5...0x7f2637cbd0bc
+Air               Move %rdx, -152(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0bc...0x7f2637cbd0c3
+Air               Move %r12, -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0c3...0x7f2637cbd0ca
+Air               Move %rsi, -56(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0ca...0x7f2637cbd0ce
+Air               Move %rdi, -104(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0ce...0x7f2637cbd0d2
+Air               Patch &Patchpoint0, %rax, %rax, -184(%rbp), -176(%rbp), -168(%rbp), -160(%rbp), -152(%rbp), -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd0d2...0x7f2637cbd0f3
+Air               Move -56(%rbp), %rsi
+asm                 disassembly not available for range 0x7f2637cbd0f3...0x7f2637cbd0f7
+Air               Move -104(%rbp), %rdi
+asm                 disassembly not available for range 0x7f2637cbd0f7...0x7f2637cbd0fb
+DFG      D@137:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Void b@110 = Patchpoint(b@14:ColdAny, b@13:ColdAny, b@12:ColdAny, b@11:ColdAny, generator = 0x37731f419c0, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@137)
+Air               Patch &Patchpoint0, %rdi, %rsi, %r15, %r14
+asm                 disassembly not available for range 0x7f2637cbd0fb...0x7f2637cbd0fb
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@125:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+b3            Int64 b@113 = Load(b@24, offset = 16, ControlDependent|Reads:44, D@125)
+Air               Move 16(%r12), %rax
+asm                 disassembly not available for range 0x7f2637cbd0fb...0x7f2637cbd100
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG       D@74:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@125, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+b3            Void b@121 = Patchpoint(b@24:ColdAny, generator = 0x37731f801f0, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@74<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd100...0x7f2637cbd100
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG       D@78:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@125, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+b3            Int32 b@129 = Load(b@113, offset = 4, ControlDependent|Reads:0, D@78<Int52>)
+Air               Move32 4(%rax), %rcx
+asm                 disassembly not available for range 0x7f2637cbd100...0x7f2637cbd103
+b3            Void b@130 = Patchpoint(b@24:ColdAny, generator = 0x37731f80200, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@78<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd103...0x7f2637cbd103
+DFG      D@128:< 1:->	ValueToInt32(Int52Rep:Kill:D@74<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@129:< 1:->	ValueToInt32(Int52Rep:Kill:D@78<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG       D@81:< 1:->	ArithBitXor(KnownInt32:Kill:D@128, KnownInt32:Kill:D@129, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+b3            Int32 b@120 = Load(b@113, ControlDependent|Reads:0, D@74<Int52>)
+b3            Int32 b@134 = BitXor(b@120, b@129, D@81)
+Air               Xor32 (%rax), %rcx, %rax
+asm                 disassembly not available for range 0x7f2637cbd103...0x7f2637cbd107
+DFG       D@55:< 3:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG       D@84:< 4:->	ArithBitXor(Int32:Kill:D@81, Int32:Kill:D@55, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+b3            Int32 b@12 = Phi(ReadsLocalState, D@55)
+b3            Int32 b@135 = BitXor(b@12, b@134, D@84)
+Air               Xor32 %r15, %rax, %r15
+asm                 disassembly not available for range 0x7f2637cbd107...0x7f2637cbd10a
+DFG       D@59:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG       D@89:<!4:->	ArithAdd(Int32:Kill:D@59, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+b3            Int32 b@14 = Phi(ReadsLocalState, D@59)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@137 = CheckAdd(b@14:WarmAny, $-1(b@60):WarmAny, b@14:ColdAny, b@13:ColdAny, b@135:ColdAny, b@11:ColdAny, generator = 0x37731f00320, ExitsSideways|Reads:Top, D@89)
+Air               Move32 %rdi, %rax
+asm                 disassembly not available for range 0x7f2637cbd10a...0x7f2637cbd10c
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, %rdi, %rsi, %r15, %r14
+asm                 disassembly not available for range 0x7f2637cbd10c...0x7f2637cbd115
+Air               Move %rax, -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd115...0x7f2637cbd119
+DFG       D@57:< 4:->	Phi(Int32|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG       D@92:<!4:->	ArithAdd(Int32:Kill:D@57, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+b3            Int32 b@13 = Phi(ReadsLocalState, D@57)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@139 = CheckAdd(b@13:WarmAny, $-1(b@60):WarmAny, b@137:ColdAny, b@13:ColdAny, b@135:ColdAny, b@11:ColdAny, generator = 0x37731f00000, ExitsSideways|Reads:Top, D@92)
+Air               Move32 %rsi, %rax
+asm                 disassembly not available for range 0x7f2637cbd119...0x7f2637cbd11b
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, -112(%rbp), %rsi, %r15, %r14
+asm                 disassembly not available for range 0x7f2637cbd11b...0x7f2637cbd124
+Air               Move %rax, -104(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd124...0x7f2637cbd128
+DFG       D@42:<!2:->	Phi(Int32|MustGen|PureInt, Int32, W:SideState, bc#32, ExitInvalid)
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG       D@96:<!3:->	ArithAdd(Int32:Kill:D@42, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@179 = Const32(1, D@77)
+b3            Int32 b@141 = Add(b@11, $1(b@179), D@96)
+Air               Add32 $1, %r14, %rax
+asm                 disassembly not available for range 0x7f2637cbd128...0x7f2637cbd12c
+Air               Move32 %rax, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd12c...0x7f2637cbd12f
+DFG       D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+DFG      D@100:< 1:->	CompareLess(Int32:D@96, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+DFG      D@101:<!0:->	Branch(KnownBoolean:Kill:D@100, MustGen, T:#12/w:10.000000, F:#5/w:1.000000, W:SideState, bc#106, ExitInvalid)
+b3            Int32 b@189 = Trunc(b@30, D@62)
+b3            Int32 b@196 = LessThan(b@141, b@189, D@100)
+b3            Void b@143 = Branch(b@196, Terminal, D@101)
+Air               Branch32 GreaterThanOrEqual, %rax, -8(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd12f...0x7f2637cbd138
+Air   Successors: #6, #3
+Air BB#3: ; frequency = 10.000000
+Air   Predecessors: #2
+DFG      D@278:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+b3            Void b@146 = Patchpoint(b@137:ColdAny, b@139:ColdAny, b@135:ColdAny, b@141:ColdAny, generator = 0x37731f41c00, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@278)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, %rax
+asm                 disassembly not available for range 0x7f2637cbd138...0x7f2637cbd138
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG      D@263:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int64 b@150 = Load($3810457760000(b@171), offset = 250032, ControlDependent|Reads:163, D@263)
+Air               Move $0x37730fb3100, %rax
+asm                 disassembly not available for range 0x7f2637cbd138...0x7f2637cbd142
+Air               Move 250032(%rax), %rax
+asm                 disassembly not available for range 0x7f2637cbd142...0x7f2637cbd149
+DFG      D@260:<!0:->	CheckNotEmpty(Check:Untyped:D@263, MustGen, Exits, bc#50, ExitValid)
+b3            Int64 b@2 = Const64(0)
+b3            Int32 b@151 = Equal(b@150, $0(b@2), D@260)
+b3            Void b@152 = Check(b@151:WarmAny, b@137:ColdAny, b@139:ColdAny, b@135:ColdAny, b@141:ColdAny, b@150:ColdAny, generator = 0x37731f00640, ExitsSideways|Reads:Top, D@260)
+Air               Patch &BranchTest64(3,SameAsRep)3, Zero, %rax, $-1, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd149...0x7f2637cbd152
+DFG      D@248:<!0:->	CheckIsConstant(Check:Cell:D@263, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+b3            Int64 b@153 = BitAnd(b@150, $-562949953421310(b@21), D@248)
+b3            Void b@155 = Check(b@153:WarmAny, b@150:ColdAny, b@137:ColdAny, b@139:ColdAny, b@135:ColdAny, b@141:ColdAny, b@150:ColdAny, b@24:ColdAny, b@139:ColdAny, b@137:ColdAny, generator = 0x37731f00550, ExitsSideways|Reads:Top, D@248)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %rax, %r13, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd152...0x7f2637cbd15b
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int32 b@157 = NotEqual(b@150, $3810457760000(b@171), D@248)
+b3            Void b@158 = Check(b@157:WarmAny, b@150:ColdAny, b@137:ColdAny, b@139:ColdAny, b@135:ColdAny, b@141:ColdAny, b@150:ColdAny, b@24:ColdAny, b@139:ColdAny, b@137:ColdAny, generator = 0x37731f00c80, ExitsSideways|Reads:Top, D@248)
+Air               Move $0x37730fb3100, %rcx
+asm                 disassembly not available for range 0x7f2637cbd15b...0x7f2637cbd165
+Air               Patch &Branch64(3,SameAsRep)2, NotEqual, %rax, %rcx, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd165...0x7f2637cbd16e
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@234:<!0:->	DirectCall(Check:Untyped:Kill:D@263, Check:Untyped:D@49, Check:Untyped:D@89, Check:Untyped:D@92, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+b3            Int64 b@161 = ZExt32(b@137, D@234)
+Air               Move32 -112(%rbp), %rcx
+asm                 disassembly not available for range 0x7f2637cbd16e...0x7f2637cbd171
+b3            Int64 b@162 = Add(b@161, $-562949953421312(b@20), D@234)
+Air               Add64 %rcx, %rbx, %rcx
+asm                 disassembly not available for range 0x7f2637cbd171...0x7f2637cbd174
+b3            Int64 b@163 = ZExt32(b@139, D@234)
+Air               Move32 -104(%rbp), %rdx
+asm                 disassembly not available for range 0x7f2637cbd174...0x7f2637cbd177
+b3            Int64 b@164 = Add(b@163, $-562949953421312(b@20), D@234)
+Air               Add64 %rdx, %rbx, %rdx
+asm                 disassembly not available for range 0x7f2637cbd177...0x7f2637cbd17a
+b3            Int32 b@170 = Const32(4, D@69)
+b3            Int64 b@148 = Const64(3810458009984, D@49)
+b3            Int64 b@165 = Patchpoint(b@150:SomeRegister, b@150:StackArgument(8), $4(b@170):StackArgument(16), $3810458009984(b@148):StackArgument(24), b@162:StackArgument(32), b@164:StackArgument(40), b@24:StackArgument(48), generator = 0x3773208a4f0, resultConstraints = Register(%rax), ExitsSideways|ControlDependent|WritesPinned|ReadsPinned|Fence|Writes:Top|Reads:Top, D@234)
+Air               Move %rax, -184(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd17a...0x7f2637cbd181
+Air               Move32 $4, -176(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd181...0x7f2637cbd18b
+Air               Move $0x37730ff0180, %rsi
+asm                 disassembly not available for range 0x7f2637cbd18b...0x7f2637cbd195
+Air               Move %rsi, -168(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd195...0x7f2637cbd19c
+Air               Move %rcx, -160(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd19c...0x7f2637cbd1a3
+Air               Move %rdx, -152(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1a3...0x7f2637cbd1aa
+Air               Move %r12, -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1aa...0x7f2637cbd1b1
+Air               Patch &Patchpoint0, %rax, %rax, -184(%rbp), -176(%rbp), -168(%rbp), -160(%rbp), -152(%rbp), -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1b1...0x7f2637cbd1d2
+DFG      D@233:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+b3            Void b@166 = Patchpoint(b@137:ColdAny, b@139:ColdAny, b@135:ColdAny, b@141:ColdAny, generator = 0x37731f41dc0, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@233)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1d2...0x7f2637cbd1d2
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@226:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+b3            Int64 b@169 = Load(b@24, offset = 16, ControlDependent|Reads:44, D@226)
+Air               Move 16(%r12), %rax
+asm                 disassembly not available for range 0x7f2637cbd1d2...0x7f2637cbd1d7
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG      D@222:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@226, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+b3            Void b@177 = Patchpoint(b@24:ColdAny, generator = 0x37731f80210, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@222<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd1d7...0x7f2637cbd1d7
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@207:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@226, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+b3            Int32 b@185 = Load(b@169, offset = 4, ControlDependent|Reads:0, D@207<Int52>)
+Air               Move32 4(%rax), %rcx
+asm                 disassembly not available for range 0x7f2637cbd1d7...0x7f2637cbd1da
+b3            Void b@186 = Patchpoint(b@24:ColdAny, generator = 0x37731f80220, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@207<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd1da...0x7f2637cbd1da
+DFG      D@194:< 1:->	ValueToInt32(Int52Rep:Kill:D@222<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@192:< 1:->	ValueToInt32(Int52Rep:Kill:D@207<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@191:< 1:->	ArithBitXor(KnownInt32:Kill:D@194, KnownInt32:Kill:D@192, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+b3            Int32 b@176 = Load(b@169, ControlDependent|Reads:0, D@222<Int52>)
+b3            Int32 b@190 = BitXor(b@176, b@185, D@191)
+Air               Xor32 (%rax), %rcx, %rax
+asm                 disassembly not available for range 0x7f2637cbd1da...0x7f2637cbd1de
+DFG      D@188:< 4:->	ArithBitXor(Int32:Kill:D@84, Int32:Kill:D@191, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+b3            Int32 b@191 = BitXor(b@135, b@190, D@188)
+Air               Xor32 %r15, %rax, %r15
+asm                 disassembly not available for range 0x7f2637cbd1de...0x7f2637cbd1e1
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@181:<!4:->	ArithAdd(Int32:Kill:D@89, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@193 = CheckAdd(b@137:WarmAny, $-1(b@60):WarmAny, b@137:ColdAny, b@139:ColdAny, b@191:ColdAny, b@141:ColdAny, generator = 0x37731f00d20, ExitsSideways|Reads:Top, D@181)
+Air               Move -112(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd1e1...0x7f2637cbd1e5
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1e5...0x7f2637cbd1ee
+Air               Move %rax, -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1ee...0x7f2637cbd1f2
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@151:<!4:->	ArithAdd(Int32:Kill:D@92, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@195 = CheckAdd(b@139:WarmAny, $-1(b@60):WarmAny, b@193:ColdAny, b@139:ColdAny, b@191:ColdAny, b@141:ColdAny, generator = 0x37731f00730, ExitsSideways|Reads:Top, D@151)
+Air               Move -104(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd1f2...0x7f2637cbd1f6
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1f6...0x7f2637cbd1ff
+Air               Move %rax, -104(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd1ff...0x7f2637cbd203
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@138:<!3:->	ArithAdd(Int32:Kill:D@96, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@54 = Const32(2, D@77)
+b3            Int32 b@197 = Add(b@11, $2(b@54), D@138)
+Air               Add32 $2, %r14, %rax
+asm                 disassembly not available for range 0x7f2637cbd203...0x7f2637cbd207
+Air               Move32 %rax, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd207...0x7f2637cbd20a
+DFG       D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+DFG      D@106:< 1:->	CompareLess(Int32:D@138, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+DFG      D@105:<!0:->	Branch(KnownBoolean:Kill:D@106, MustGen, T:#11/w:10.000000, F:#8/w:1.000000, W:SideState, bc#106, ExitInvalid)
+b3            Int32 b@189 = Trunc(b@30, D@62)
+b3            Int32 b@235 = GreaterThan(b@189, b@197, D@106)
+b3            Void b@199 = Branch(b@235, Terminal, D@105)
+Air               Branch32 LessThanOrEqual, -8(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd20a...0x7f2637cbd213
+Air   Successors: #6, #4
+Air BB#4: ; frequency = 10.000000
+Air   Predecessors: #3
+DFG      D@247:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+b3            Void b@202 = Patchpoint(b@193:ColdAny, b@195:ColdAny, b@191:ColdAny, b@197:ColdAny, generator = 0x37731f42000, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@247)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, %rax
+asm                 disassembly not available for range 0x7f2637cbd213...0x7f2637cbd213
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG      D@253:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int64 b@206 = Load($3810457760000(b@171), offset = 250032, ControlDependent|Reads:163, D@253)
+Air               Move $0x37730fb3100, %rax
+asm                 disassembly not available for range 0x7f2637cbd213...0x7f2637cbd21d
+Air               Move 250032(%rax), %rax
+asm                 disassembly not available for range 0x7f2637cbd21d...0x7f2637cbd224
+DFG      D@256:<!0:->	CheckNotEmpty(Check:Untyped:D@253, MustGen, Exits, bc#50, ExitValid)
+b3            Int64 b@2 = Const64(0)
+b3            Int32 b@207 = Equal(b@206, $0(b@2), D@256)
+b3            Void b@208 = Check(b@207:WarmAny, b@193:ColdAny, b@195:ColdAny, b@191:ColdAny, b@197:ColdAny, b@206:ColdAny, generator = 0x37731f004b0, ExitsSideways|Reads:Top, D@256)
+Air               Patch &BranchTest64(3,SameAsRep)3, Zero, %rax, $-1, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd224...0x7f2637cbd22d
+DFG      D@267:<!0:->	CheckIsConstant(Check:Cell:D@253, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+b3            Int64 b@209 = BitAnd(b@206, $-562949953421310(b@21), D@267)
+b3            Void b@211 = Check(b@209:WarmAny, b@206:ColdAny, b@193:ColdAny, b@195:ColdAny, b@191:ColdAny, b@197:ColdAny, b@206:ColdAny, b@24:ColdAny, b@195:ColdAny, b@193:ColdAny, generator = 0x37731f005a0, ExitsSideways|Reads:Top, D@267)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %rax, %r13, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd22d...0x7f2637cbd236
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int32 b@213 = NotEqual(b@206, $3810457760000(b@171), D@267)
+b3            Void b@214 = Check(b@213:WarmAny, b@206:ColdAny, b@193:ColdAny, b@195:ColdAny, b@191:ColdAny, b@197:ColdAny, b@206:ColdAny, b@24:ColdAny, b@195:ColdAny, b@193:ColdAny, generator = 0x37731f003c0, ExitsSideways|Reads:Top, D@267)
+Air               Move $0x37730fb3100, %rcx
+asm                 disassembly not available for range 0x7f2637cbd236...0x7f2637cbd240
+Air               Patch &Branch64(3,SameAsRep)2, NotEqual, %rax, %rcx, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd240...0x7f2637cbd249
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@268:<!0:->	DirectCall(Check:Untyped:Kill:D@253, Check:Untyped:D@49, Check:Untyped:D@181, Check:Untyped:D@151, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+b3            Int64 b@217 = ZExt32(b@193, D@268)
+Air               Move32 -112(%rbp), %rcx
+asm                 disassembly not available for range 0x7f2637cbd249...0x7f2637cbd24c
+b3            Int64 b@218 = Add(b@217, $-562949953421312(b@20), D@268)
+Air               Add64 %rcx, %rbx, %rcx
+asm                 disassembly not available for range 0x7f2637cbd24c...0x7f2637cbd24f
+b3            Int64 b@219 = ZExt32(b@195, D@268)
+Air               Move32 -104(%rbp), %rdx
+asm                 disassembly not available for range 0x7f2637cbd24f...0x7f2637cbd252
+b3            Int64 b@220 = Add(b@219, $-562949953421312(b@20), D@268)
+Air               Add64 %rdx, %rbx, %rdx
+asm                 disassembly not available for range 0x7f2637cbd252...0x7f2637cbd255
+b3            Int32 b@170 = Const32(4, D@69)
+b3            Int64 b@148 = Const64(3810458009984, D@49)
+b3            Int64 b@221 = Patchpoint(b@206:SomeRegister, b@206:StackArgument(8), $4(b@170):StackArgument(16), $3810458009984(b@148):StackArgument(24), b@218:StackArgument(32), b@220:StackArgument(40), b@24:StackArgument(48), generator = 0x3773208a480, resultConstraints = Register(%rax), ExitsSideways|ControlDependent|WritesPinned|ReadsPinned|Fence|Writes:Top|Reads:Top, D@268)
+Air               Move %rax, -184(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd255...0x7f2637cbd25c
+Air               Move32 $4, -176(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd25c...0x7f2637cbd266
+Air               Move $0x37730ff0180, %rsi
+asm                 disassembly not available for range 0x7f2637cbd266...0x7f2637cbd270
+Air               Move %rsi, -168(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd270...0x7f2637cbd277
+Air               Move %rcx, -160(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd277...0x7f2637cbd27e
+Air               Move %rdx, -152(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd27e...0x7f2637cbd285
+Air               Move %r12, -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd285...0x7f2637cbd28c
+Air               Patch &Patchpoint0, %rax, %rax, -184(%rbp), -176(%rbp), -168(%rbp), -160(%rbp), -152(%rbp), -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd28c...0x7f2637cbd2ad
+DFG      D@269:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+b3            Void b@222 = Patchpoint(b@193:ColdAny, b@195:ColdAny, b@191:ColdAny, b@197:ColdAny, generator = 0x37731f411c0, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@269)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2ad...0x7f2637cbd2ad
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@274:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+b3            Int64 b@225 = Load(b@24, offset = 16, ControlDependent|Reads:44, D@274)
+Air               Move 16(%r12), %rax
+asm                 disassembly not available for range 0x7f2637cbd2ad...0x7f2637cbd2b2
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG      D@275:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@274, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+b3            Void b@233 = Patchpoint(b@24:ColdAny, generator = 0x37731f80230, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@275<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd2b2...0x7f2637cbd2b2
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@280:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@274, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+b3            Int32 b@241 = Load(b@225, offset = 4, ControlDependent|Reads:0, D@280<Int52>)
+Air               Move32 4(%rax), %rcx
+asm                 disassembly not available for range 0x7f2637cbd2b2...0x7f2637cbd2b5
+b3            Void b@242 = Patchpoint(b@24:ColdAny, generator = 0x37731f80240, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@280<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd2b5...0x7f2637cbd2b5
+DFG      D@284:< 1:->	ValueToInt32(Int52Rep:Kill:D@275<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@285:< 1:->	ValueToInt32(Int52Rep:Kill:D@280<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@286:< 1:->	ArithBitXor(KnownInt32:Kill:D@284, KnownInt32:Kill:D@285, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+b3            Int32 b@232 = Load(b@225, ControlDependent|Reads:0, D@275<Int52>)
+b3            Int32 b@246 = BitXor(b@232, b@241, D@286)
+Air               Xor32 (%rax), %rcx, %rax
+asm                 disassembly not available for range 0x7f2637cbd2b5...0x7f2637cbd2b9
+DFG      D@289:< 4:->	ArithBitXor(Int32:Kill:D@286, Int32:Kill:D@188, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+b3            Int32 b@247 = BitXor(b@191, b@246, D@289)
+Air               Xor32 %r15, %rax, %r15
+asm                 disassembly not available for range 0x7f2637cbd2b9...0x7f2637cbd2bc
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@295:<!4:->	ArithAdd(Int32:Kill:D@181, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@249 = CheckAdd(b@193:WarmAny, $-1(b@60):WarmAny, b@193:ColdAny, b@195:ColdAny, b@247:ColdAny, b@197:ColdAny, generator = 0x37731f007d0, ExitsSideways|Reads:Top, D@295)
+Air               Move -112(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd2bc...0x7f2637cbd2c0
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2c0...0x7f2637cbd2c9
+Air               Move %rax, -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2c9...0x7f2637cbd2cd
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@298:<!4:->	ArithAdd(Int32:Kill:D@151, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@251 = CheckAdd(b@195:WarmAny, $-1(b@60):WarmAny, b@249:ColdAny, b@195:ColdAny, b@247:ColdAny, b@197:ColdAny, generator = 0x37731f00a00, ExitsSideways|Reads:Top, D@298)
+Air               Move -104(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd2cd...0x7f2637cbd2d1
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2d1...0x7f2637cbd2da
+Air               Move %rax, -104(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2da...0x7f2637cbd2de
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@161:<!3:->	ArithAdd(Int32:Kill:D@138, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@51 = Const32(3, D@77)
+b3            Int32 b@253 = Add(b@11, $3(b@51), D@161)
+Air               Add32 $3, %r14, %rax
+asm                 disassembly not available for range 0x7f2637cbd2de...0x7f2637cbd2e2
+Air               Move32 %rax, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd2e2...0x7f2637cbd2e5
+DFG       D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+DFG      D@145:< 1:->	CompareLess(Int32:D@161, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+DFG      D@126:<!0:->	Branch(KnownBoolean:Kill:D@145, MustGen, T:#10/w:10.000000, F:#7/w:1.000000, W:SideState, bc#106, ExitInvalid)
+b3            Int32 b@189 = Trunc(b@30, D@62)
+b3            Int32 b@228 = GreaterThan(b@189, b@253, D@145)
+b3            Void b@255 = Branch(b@228, Terminal, D@126)
+Air               Branch32 LessThanOrEqual, -8(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd2e5...0x7f2637cbd2ee
+Air   Successors: #6, #5
+Air BB#5: ; frequency = 10.000000
+Air   Predecessors: #4
+DFG      D@176:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#33, ExitValid)
+b3            Void b@258 = Patchpoint(b@249:ColdAny, b@251:ColdAny, b@247:ColdAny, b@253:ColdAny, generator = 0x37731f40d80, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@176)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, %rax
+asm                 disassembly not available for range 0x7f2637cbd2ee...0x7f2637cbd2ee
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG      D@182:< 5:->	GetClosureVar(KnownCell:D@49, JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Function, scope2, R:ScopeProperties(2), bc#41, ExitValid)  predicting Function
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int64 b@262 = Load($3810457760000(b@171), offset = 250032, ControlDependent|Reads:163, D@182)
+Air               Move $0x37730fb3100, %rax
+asm                 disassembly not available for range 0x7f2637cbd2ee...0x7f2637cbd2f8
+Air               Move 250032(%rax), %rax
+asm                 disassembly not available for range 0x7f2637cbd2f8...0x7f2637cbd2ff
+DFG      D@185:<!0:->	CheckNotEmpty(Check:Untyped:D@182, MustGen, Exits, bc#50, ExitValid)
+b3            Int64 b@2 = Const64(0)
+b3            Int32 b@263 = Equal(b@262, $0(b@2), D@185)
+b3            Void b@264 = Check(b@263:WarmAny, b@249:ColdAny, b@251:ColdAny, b@247:ColdAny, b@253:ColdAny, b@262:ColdAny, generator = 0x37731f00460, ExitsSideways|Reads:Top, D@185)
+Air               Patch &BranchTest64(3,SameAsRep)3, Zero, %rax, $-1, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax
+asm                 disassembly not available for range 0x7f2637cbd2ff...0x7f2637cbd308
+DFG      D@196:<!0:->	CheckIsConstant(Check:Cell:D@182, MustGen, <0x37730fb3100, Function>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], Exits, bc#62, ExitValid)
+b3            Int64 b@265 = BitAnd(b@262, $-562949953421310(b@21), D@196)
+b3            Void b@267 = Check(b@265:WarmAny, b@262:ColdAny, b@249:ColdAny, b@251:ColdAny, b@247:ColdAny, b@253:ColdAny, b@262:ColdAny, b@24:ColdAny, b@251:ColdAny, b@249:ColdAny, generator = 0x37731f00690, ExitsSideways|Reads:Top, D@196)
+Air               Patch &BranchTest64(3,SameAsRep)3, NonZero, %rax, %r13, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd308...0x7f2637cbd311
+b3            Int64 b@171 = Const64(3810457760000, D@67)
+b3            Int32 b@269 = NotEqual(b@262, $3810457760000(b@171), D@196)
+b3            Void b@270 = Check(b@269:WarmAny, b@262:ColdAny, b@249:ColdAny, b@251:ColdAny, b@247:ColdAny, b@253:ColdAny, b@262:ColdAny, b@24:ColdAny, b@251:ColdAny, b@249:ColdAny, generator = 0x37731f00500, ExitsSideways|Reads:Top, D@196)
+Air               Move $0x37730fb3100, %rcx
+asm                 disassembly not available for range 0x7f2637cbd311...0x7f2637cbd31b
+Air               Patch &Branch64(3,SameAsRep)2, NotEqual, %rax, %rcx, %rax, -112(%rbp), -104(%rbp), %r15, -52(%rbp), %rax, %r12, -104(%rbp), -112(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd31b...0x7f2637cbd324
+DFG       D@49:< 12:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, OtherObj, Weak:Object: 0x37730ff0180 with butterfly (nil) (Structure 0x7f2500b16630:[0xb16630/11626032, JSModuleEnvironment, (0/0, 0/0){}, NonArray, Unknown, Leaf (Watched)]), StructureID: 11626032, bc#0, ExitValid)
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@197:<!0:->	DirectCall(Check:Untyped:Kill:D@182, Check:Untyped:D@49, Check:Untyped:D@295, Check:Untyped:D@298, Check:Untyped:D@60, JS|MustGen|VarArgs|PureInt, FullTop, <0x37730fc6080, FunctionExecutable>, mulwide#DvJRxU/<nogen>:[0x37730fc6080], R:World, W:Heap, Exits, ClobbersExit, bc#62, ExitValid)  predicting FullTop
+b3            Int64 b@273 = ZExt32(b@249, D@197)
+Air               Move32 -112(%rbp), %rcx
+asm                 disassembly not available for range 0x7f2637cbd324...0x7f2637cbd327
+b3            Int64 b@274 = Add(b@273, $-562949953421312(b@20), D@197)
+Air               Add64 %rcx, %rbx, %rcx
+asm                 disassembly not available for range 0x7f2637cbd327...0x7f2637cbd32a
+b3            Int64 b@275 = ZExt32(b@251, D@197)
+Air               Move32 -104(%rbp), %rdx
+asm                 disassembly not available for range 0x7f2637cbd32a...0x7f2637cbd32d
+b3            Int64 b@276 = Add(b@275, $-562949953421312(b@20), D@197)
+Air               Add64 %rdx, %rbx, %rdx
+asm                 disassembly not available for range 0x7f2637cbd32d...0x7f2637cbd330
+b3            Int32 b@170 = Const32(4, D@69)
+b3            Int64 b@148 = Const64(3810458009984, D@49)
+b3            Int64 b@277 = Patchpoint(b@262:SomeRegister, b@262:StackArgument(8), $4(b@170):StackArgument(16), $3810458009984(b@148):StackArgument(24), b@274:StackArgument(32), b@276:StackArgument(40), b@24:StackArgument(48), generator = 0x3773208a330, resultConstraints = Register(%rax), ExitsSideways|ControlDependent|WritesPinned|ReadsPinned|Fence|Writes:Top|Reads:Top, D@197)
+Air               Move %rax, -184(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd330...0x7f2637cbd337
+Air               Move32 $4, -176(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd337...0x7f2637cbd341
+Air               Move $0x37730ff0180, %rsi
+asm                 disassembly not available for range 0x7f2637cbd341...0x7f2637cbd34b
+Air               Move %rsi, -168(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd34b...0x7f2637cbd352
+Air               Move %rcx, -160(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd352...0x7f2637cbd359
+Air               Move %rdx, -152(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd359...0x7f2637cbd360
+Air               Move %r12, -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd360...0x7f2637cbd367
+Air               Patch &Patchpoint0, %rax, %rax, -184(%rbp), -176(%rbp), -168(%rbp), -160(%rbp), -152(%rbp), -144(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd367...0x7f2637cbd388
+DFG      D@198:<!0:->	InvalidationPoint(MustGen, W:SideState, Exits, bc#67, ExitValid)
+b3            Void b@278 = Patchpoint(b@249:ColdAny, b@251:ColdAny, b@247:ColdAny, b@253:ColdAny, generator = 0x37731f40bc0, resultConstraints = WarmAny, ExitsSideways|WritesPinned|ReadsPinned|Fence|Reads:Top, D@198)
+Air               Patch &Patchpoint0, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd388...0x7f2637cbd388
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG      D@203:< 2:->	GetIndexedPropertyStorage(KnownCell:D@60, Storage|PureInt, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:MiscFields, bc#70, ExitValid)
+b3            Int64 b@281 = Load(b@24, offset = 16, ControlDependent|Reads:44, D@203)
+Air               Move 16(%r12), %rax
+asm                 disassembly not available for range 0x7f2637cbd388...0x7f2637cbd38d
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG      D@204:<!2:->	GetByVal(KnownCell:D@60, Int32:D@37, KnownStorage:D@203, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#70, ExitValid)  predicting AnyIntAsDouble
+b3            Void b@289 = Patchpoint(b@24:ColdAny, generator = 0x37731f80250, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@204<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd38d...0x7f2637cbd38d
+DFG       D@60:< 23:->	GetStack(JS|PureInt, Uint32Array, arg3, machine:arg3, FlushedCell, R:Stack(arg3), bc#0, ExitValid)
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@209:<!1:->	GetByVal(KnownCell:D@60, Int32:D@77, KnownStorage:Kill:D@203, Check:Untyped:D@104, Int52|MustGen|VarArgs|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther|UseAsInt, Int52Any, Uint32Array+OriginalNonArray+InBounds+AsIs+Read, R:TypedArrayProperties,MiscFields, Exits, bc#76, ExitValid)  predicting NonBoolInt32|AnyIntAsDouble
+b3            Int32 b@297 = Load(b@281, offset = 4, ControlDependent|Reads:0, D@209<Int52>)
+Air               Move32 4(%rax), %rcx
+asm                 disassembly not available for range 0x7f2637cbd38d...0x7f2637cbd390
+b3            Void b@298 = Patchpoint(b@24:ColdAny, generator = 0x37731f80260, resultConstraints = WarmAny, WritesLocalState|Reads:Top, D@209<Int52>)
+Air               Patch &Patchpoint0, %r12
+asm                 disassembly not available for range 0x7f2637cbd390...0x7f2637cbd390
+DFG      D@213:< 1:->	ValueToInt32(Int52Rep:Kill:D@204<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@214:< 1:->	ValueToInt32(Int52Rep:Kill:D@209<Int52>, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+DFG      D@215:< 1:->	ArithBitXor(KnownInt32:Kill:D@213, KnownInt32:Kill:D@214, Int32|PureInt|UseAsInt, Int32, bc#82, ExitValid)
+b3            Int32 b@288 = Load(b@281, ControlDependent|Reads:0, D@204<Int52>)
+b3            Int32 b@302 = BitXor(b@288, b@297, D@215)
+Air               Xor32 (%rax), %rcx, %rax
+asm                 disassembly not available for range 0x7f2637cbd390...0x7f2637cbd394
+DFG      D@218:< 3:->	ArithBitXor(Int32:Kill:D@215, Int32:Kill:D@289, Int32|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, bc#88, ExitValid)
+b3            Int32 b@303 = BitXor(b@247, b@302, D@218)
+Air               Xor32 %r15, %rax, %r15
+asm                 disassembly not available for range 0x7f2637cbd394...0x7f2637cbd397
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@224:<!2:->	ArithAdd(Int32:Kill:D@295, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#97, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@305 = CheckAdd(b@249:WarmAny, $-1(b@60):WarmAny, b@249:ColdAny, b@251:ColdAny, b@303:ColdAny, b@253:ColdAny, generator = 0x37731f00410, ExitsSideways|Reads:Top, D@224)
+Air               Move -112(%rbp), %rdi
+asm                 disassembly not available for range 0x7f2637cbd397...0x7f2637cbd39b
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rdi, -112(%rbp), -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd39b...0x7f2637cbd3a4
+DFG      D@122:< 9:->	JSConstant(Int32|PureInt|UseAsInt, Int32, Int32: -1, bc#0, ExitValid)
+DFG      D@227:<!1:->	ArithAdd(Int32:Kill:D@298, Int32:D@122, Int32|MustGen|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Int32, CheckOverflow, Exits, bc#100, ExitValid)
+b3            Int32 b@60 = Const32(-1, D@122)
+b3            Int32 b@307 = CheckAdd(b@251:WarmAny, $-1(b@60):WarmAny, b@305:ColdAny, b@251:ColdAny, b@303:ColdAny, b@253:ColdAny, generator = 0x37731f006e0, ExitsSideways|Reads:Top, D@227)
+Air               Move -104(%rbp), %rsi
+asm                 disassembly not available for range 0x7f2637cbd3a4...0x7f2637cbd3a8
+Air               Patch &BranchAdd32(3,ForceLateUseUnlessRecoverable)4, Overflow, $-1, %rsi, %rdi, -104(%rbp), %r15, -52(%rbp)
+asm                 disassembly not available for range 0x7f2637cbd3a8...0x7f2637cbd3b1
+DFG       D@77:< 9:->	JSConstant(JS|PureNum|NeedsNaNOrInfinity|UseAsOther|UseAsInt|ReallyWantsInt, BoolInt32, Int32: 1, bc#0, ExitValid)
+DFG      D@231:<!2:->	ArithAdd(Int32:Kill:D@161, Int32:D@77, Int32|MustGen|PureNum|NeedsNaNOrInfinity|UseAsOther, Int32, Unchecked, bc#103, ExitValid)
+b3            Int32 b@11 = Phi(ReadsLocalState, D@42)
+b3            Int32 b@170 = Const32(4, D@69)
+b3            Int32 b@309 = Add(b@11, $4(b@170), D@231)
+Air               Add32 $4, %r14, %r14
+asm                 disassembly not available for range 0x7f2637cbd3b1...0x7f2637cbd3b5
+DFG       D@62:<!5:->	GetStack(JS|MustGen|PureInt, NonBoolInt32, arg2, machine:arg2, FlushedInt32, R:Stack(arg2), bc#0, ExitValid)
+DFG      D@235:< 1:->	CompareLess(Int32:D@231, Int32:D@62, Boolean|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, Bool, bc#106, ExitValid)
+DFG      D@236:<!0:->	Branch(KnownBoolean:Kill:D@235, MustGen, T:#2/w:10.000000, F:#6/w:1.000000, W:SideState, bc#106, ExitInvalid)
+b3            Int32 b@189 = Trunc(b@30, D@62)
+b3            Int32 b@226 = GreaterThan(b@189, b@309, D@235)
+b3            Void b@311 = Branch(b@226, Terminal, D@236)
+Air               Branch32 GreaterThan, -8(%rbp), %r14
+asm                 disassembly not available for range 0x7f2637cbd3b5...0x7f2637cbd3bf
+Air   Successors: #2, #6
+Air BB#6: ; frequency = 1.000000
+Air   Predecessors: #7, #2, #3, #4, #5
+DFG       D@51:< 2:->	Phi(Int32|PureInt, Int32, W:SideState, bc#110, ExitInvalid)
+DFG      D@103:<!0:->	Return(Check:Untyped:Kill:D@51, MustGen, W:SideState, Exits, bc#110, ExitValid)
+b3            Int32 b@10 = Phi(ReadsLocalState, D@51)
+b3            Int64 b@70 = ZExt32(b@10, D@103)
+b3            Int64 b@71 = Add(b@70, $-562949953421312(b@20), D@103)
+Air               Add64 %r15, %rbx, %rax
+asm                 disassembly not available for range 0x7f2637cbd3bf...0x7f2637cbd3c3
+b3            Void b@72 = Return(b@71, Terminal, D@103)
+Air               Ret64 %rax
+asm                 disassembly not available for range 0x7f2637cbd3c3...0x7f2637cbd3dc
+Air BB#7: ; frequency = 1.000000
+Air   Predecessors: #0
+DFG       D@37:< 10:->	JSConstant(JS|PureNum|NeedsNegZero|NeedsNaNOrInfinity|UseAsOther, BoolInt32, Int32: 0, bc#0, ExitValid)
+DFG        D@2:< 1:->	Upsilon(KnownInt32:Kill:D@37, ^51, W:SideState, bc#110, ExitValid)
+b3            Int32 b@64 = Const32(0, D@37)
+b3            Void b@68 = Upsilon($0(b@64), ^10, WritesLocalState, D@2)
+Air               Move $0, %r15
+asm                 disassembly not available for range 0x7f2637cbd3dc...0x7f2637cbd3df
+DFG      D@132:<!0:->	Jump(MustGen, T:#9, W:SideState, bc#110, ExitValid)
+b3            Void b@69 = Jump(Terminal, D@132)
+Air               Jump 
+asm                 disassembly not available for range 0x7f2637cbd3df...0x7f2637cbd3e4
+Air   Successors: #6
+Air # Late paths
+asm                 disassembly not available for range 0x7f2637cbd3e4...0x7f2637cbd5bf
+Air # Remaining
+asm                 disassembly not available for range 0x7f2637cbd5bf...0x7f2637cbd620
+Best:     14.56 ns/iter (68.69 M iter/s)
+Median:   14.93 ns/iter (66.97 M iter/s)
+Checksum: f04cd0ad
