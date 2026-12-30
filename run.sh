@@ -6,6 +6,7 @@ set -euo pipefail
 #
 # Usage:
 #   ./run.sh                         # run everything available
+#   ./run.sh --strict                # fail if any requested version is missing/mismatched
 #   ./run.sh --only=node,bun         # subset of: node, bun, sm, v8, disasm
 #   ./run.sh --dry-run               # print detected platform & versions only
 #
@@ -13,11 +14,13 @@ set -euo pipefail
 #   NODE_VERSIONS="18.20.8 24.24.0 26.15.1"
 #   BUN_VERSIONS="1.3.14 1.4.5 1.5.0"
 #   SM_VERSIONS="161.0.1 162.0"
+#   V8_VERSION="16.2.97"
 #   CPU_NOTE="unpinned"              # appended in parentheses to the CPU header line
 
 NODE_VERSIONS="${NODE_VERSIONS:-18.20.8 24.24.0 26.15.1}"
 BUN_VERSIONS="${BUN_VERSIONS:-1.3.14 1.4.5 1.5.0}"
 SM_VERSIONS="${SM_VERSIONS:-161.0.1 162.0}"
+V8_VERSION="${V8_VERSION:-16.2.97}"
 CPU_NOTE="${CPU_NOTE:-}"
 
 VARIANTS=(
@@ -30,13 +33,16 @@ VARIANTS=(
 
 ONLY="node,bun,sm,v8,disasm"
 DRY_RUN=0
+STRICT=0
+ISSUES=()
 
 for arg in "$@"; do
 	case "$arg" in
 		--only=*) ONLY="${arg#--only=}" ;;
 		--dry-run) DRY_RUN=1 ;;
+		--strict) STRICT=1 ;;
 		-h|--help)
-			sed -n '3,16p' "$0" | sed 's/^# \{0,1\}//'
+			sed -n '3,18p' "$0" | sed 's/^# \{0,1\}//'
 			exit 0
 			;;
 		*)
@@ -45,6 +51,11 @@ for arg in "$@"; do
 			;;
 	esac
 done
+
+record_issue() {
+	ISSUES+=("$1")
+	echo "[skip] $1" >&2
+}
 
 want() {
 	[[ ",$ONLY," == *",$1,"* ]]
@@ -107,7 +118,7 @@ trim_bun_output() {
 resolve_node() {
 	local ver="$1"
 	NODE_CMD=()
-	if command -v fnm >/dev/null 2>&1 && fnm list 2>/dev/null | grep -F "v${ver}" >/dev/null; then
+	if command -v fnm >/dev/null 2>&1 && fnm list 2>/dev/null | awk -v target="v${ver}" '{for (i = 1; i <= NF; i++) if ($i == target) found = 1} END {exit !found}'; then
 		NODE_CMD=(fnm exec "--using=v${ver}" node)
 		return 0
 	fi
@@ -146,6 +157,21 @@ resolve_bun() {
 	return 0
 }
 
+# Resolve standalone V8 (jsvu) binary into V8_BIN and its version into V8_ACTUAL.
+resolve_v8() {
+	V8_BIN=""
+	V8_ACTUAL=""
+	if [[ -x "$HOME/.jsvu/bin/v8-${V8_VERSION}" ]]; then
+		V8_BIN="$HOME/.jsvu/bin/v8-${V8_VERSION}"
+	elif [[ -x "$HOME/.jsvu/bin/v8" ]]; then
+		V8_BIN="$HOME/.jsvu/bin/v8"
+	else
+		return 1
+	fi
+	V8_ACTUAL="$("$V8_BIN" -e 'print(version())' 2>/dev/null || echo unknown)"
+	return 0
+}
+
 ROOT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$ROOT_DIR"
 
@@ -161,14 +187,20 @@ if (( DRY_RUN )); then
 		if resolve_node "$ver"; then
 			echo "[node] v${ver}: ${NODE_CMD[*]}"
 		else
-			echo "[node] v${ver}: MISSING (install via fnm/nvm)"
+			echo "[node] v${ver}: MISSING (fnm install ${ver} / nvm install ${ver})"
+			ISSUES+=("Node.js v${ver} missing")
 		fi
 	done
 	for ver in $BUN_VERSIONS; do
 		if resolve_bun "$ver"; then
-			echo "[bun]  ${ver}: ${BUN_CMD[*]}"
+			if [[ "${#BUN_CMD[@]}" -gt 1 ]]; then
+				echo "[bun]  ${ver}: ${BUN_CMD[*]} (requires network/cache)"
+			else
+				echo "[bun]  ${ver}: ${BUN_CMD[*]}"
+			fi
 		else
 			echo "[bun]  ${ver}: MISSING (install bun)"
+			ISSUES+=("Bun ${ver} missing")
 		fi
 	done
 	for ver in $SM_VERSIONS; do
@@ -176,13 +208,24 @@ if (( DRY_RUN )); then
 			echo "[sm]   ${ver}: $HOME/.jsvu/bin/spidermonkey-${ver}"
 		else
 			echo "[sm]   ${ver}: MISSING (jsvu spidermonkey@${ver})"
+			ISSUES+=("SpiderMonkey ${ver} missing")
 		fi
 	done
-	if [[ -x "$HOME/.jsvu/bin/v8" ]]; then
-		v8_ver="$("$HOME/.jsvu/bin/v8" -e 'print(version())' 2>/dev/null)"
-		echo "[v8]   ${v8_ver}: $HOME/.jsvu/bin/v8"
+	if resolve_v8; then
+		if [[ "$V8_ACTUAL" == "$V8_VERSION" ]]; then
+			echo "[v8]   ${V8_ACTUAL}: ${V8_BIN}"
+		else
+			echo "[v8]   ${V8_ACTUAL}: ${V8_BIN} (WARNING: expected ${V8_VERSION}; run: jsvu v8@${V8_VERSION})"
+			ISSUES+=("V8 version mismatch: found ${V8_ACTUAL}, expected ${V8_VERSION}")
+		fi
 	else
-		echo "[v8]   MISSING (jsvu --engines=v8)"
+		echo "[v8]   ${V8_VERSION}: MISSING (jsvu v8@${V8_VERSION})"
+		ISSUES+=("V8 ${V8_VERSION} missing")
+	fi
+	if (( STRICT && ${#ISSUES[@]} > 0 )); then
+		echo >&2
+		echo "Strict check failed (${#ISSUES[@]} issue(s))." >&2
+		exit 1
 	fi
 	exit 0
 fi
@@ -200,7 +243,7 @@ fi
 if want node || want disasm; then
 	for ver in $NODE_VERSIONS; do
 		if ! resolve_node "$ver"; then
-			echo "[skip] Node.js v${ver} not installed (try: fnm install ${ver})" >&2
+			record_issue "Node.js v${ver} not installed (try: fnm install ${ver})"
 			continue
 		fi
 		v8_ver="$("${NODE_CMD[@]}" -p 'process.versions.v8')"
@@ -217,7 +260,7 @@ if want node || want disasm; then
 			fi
 			if want disasm; then
 				for fn in mulwide runRound; do
-					fn_lower="$(printf '%s' "$fn" | tr 'A-Z' 'a-z')"
+					fn_lower="$(printf '%s' "$fn" | tr '[:upper:]' '[:lower:]')"
 					out_file="${vdir}/disasm/${PLATFORM}/node-${ver}-${fn_lower}.txt"
 					mkdir -p "$(dirname "$out_file")"
 					{
@@ -233,9 +276,15 @@ fi
 
 # --- Standalone V8 (jsvu, ESM only) benchmarks + disassembly ---
 if want v8 || want disasm; then
-	V8_BIN="$HOME/.jsvu/bin/v8"
-	if [[ -x "$V8_BIN" ]]; then
-		v8_ver="$("$V8_BIN" -e 'print(version())' 2>/dev/null)"
+	if resolve_v8; then
+		v8_ver="$V8_ACTUAL"
+		if [[ "$v8_ver" != "$V8_VERSION" ]]; then
+			echo "[warn] jsvu v8 is ${v8_ver}, expected ${V8_VERSION} (try: jsvu v8@${V8_VERSION})" >&2
+			ISSUES+=("V8 version mismatch: found ${v8_ver}, expected ${V8_VERSION}")
+			if (( STRICT )); then
+				exit 1
+			fi
+		fi
 		for spec in "${VARIANTS[@]}"; do
 			IFS=: read -r vdir entry kind <<< "$spec"
 			[[ "$kind" == "esm" ]] || continue
@@ -251,7 +300,7 @@ if want v8 || want disasm; then
 			if want disasm; then
 				if "$V8_BIN" --print-opt-code -e '' >/dev/null 2>&1; then
 					for fn in mulwide runRound; do
-						fn_lower="$(printf '%s' "$fn" | tr 'A-Z' 'a-z')"
+						fn_lower="$(printf '%s' "$fn" | tr '[:upper:]' '[:lower:]')"
 						out_file="${vdir}/disasm/${PLATFORM}/v8-${v8_ver}-${fn_lower}.txt"
 						mkdir -p "$(dirname "$out_file")"
 						{
@@ -266,7 +315,7 @@ if want v8 || want disasm; then
 			fi
 		done
 	else
-		echo "[skip] jsvu v8 not found (try: jsvu --engines=v8)" >&2
+		record_issue "jsvu v8 ${V8_VERSION} not found (try: jsvu v8@${V8_VERSION})"
 	fi
 fi
 
@@ -274,7 +323,7 @@ fi
 if want bun || want disasm; then
 	for ver in $BUN_VERSIONS; do
 		if ! resolve_bun "$ver"; then
-			echo "[skip] Bun ${ver} not available (install Bun)" >&2
+			record_issue "Bun ${ver} not available (install Bun)"
 			continue
 		fi
 		cmd_disp="${BUN_CMD[*]}"
@@ -307,7 +356,7 @@ if want sm; then
 	for ver in $SM_VERSIONS; do
 		sm_bin="$HOME/.jsvu/bin/spidermonkey-${ver}"
 		if [[ ! -x "$sm_bin" ]]; then
-			echo "[skip] SpiderMonkey ${ver} not found (try: jsvu spidermonkey@${ver})" >&2
+			record_issue "SpiderMonkey ${ver} not found (try: jsvu spidermonkey@${ver})"
 			continue
 		fi
 		for spec in "${VARIANTS[@]}"; do
@@ -326,4 +375,15 @@ if want sm; then
 			echo "[ok] ${out_file}"
 		done
 	done
+fi
+
+if (( ${#ISSUES[@]} > 0 )); then
+	echo >&2
+	echo "Completed with ${#ISSUES[@]} missing/mismatched runtime(s):" >&2
+	for issue in "${ISSUES[@]}"; do
+		echo "  - ${issue}" >&2
+	done
+	if (( STRICT )); then
+		exit 1
+	fi
 fi
