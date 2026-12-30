@@ -1,0 +1,12 @@
+# Runtime: Bun 1.5.0
+# Date:    2026-12-30
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: bun x bun@1.5.0 benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     1.84 ns/iter (543.80 M iter/s)
+Median:   1.84 ns/iter (542.13 M iter/s)
+Checksum: f04cd0ad

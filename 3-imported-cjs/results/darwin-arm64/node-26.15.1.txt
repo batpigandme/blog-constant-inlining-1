@@ -1,0 +1,12 @@
+# Runtime: Node.js v26.15.1 (V8 14.6.202.34-node.59)
+# Date:    2026-12-30
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: node benchmark.cjs
+
+## Benchmarking mulwide (Imported constant, CJS)
+
+Best:     1.57 ns/iter (638.54 M iter/s)
+Median:   1.57 ns/iter (638.04 M iter/s)
+Checksum: f04cd0ad
