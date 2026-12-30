@@ -1,7 +1,0 @@
-# Runtime: V8 16.2.97 (jsvu d8, TurboFan)
-# Date:    2026-12-31
-# OS:      Linux 7.4.0-6-cachyos
-# Arch:    x86_64
-# CPU:     Intel(R) Core(TM) i5-8350U CPU @ 1.70GHz (unpinned (disassembly only))
-# Command: v8 --print-opt-code --print-opt-code-filter=mulwide --module benchmark.mjs
-
