@@ -1,0 +1,12 @@
+# Runtime: Node.js v24.22.3
+# Date:    2026-12-29
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: node benchmark.mjs
+
+## Benchmarking mulwide (Imported constant, ESM)
+
+Best:     2.63 ns/iter (379.71 M iter/s)
+Median:   2.66 ns/iter (376.31 M iter/s)
+Checksum: f04cd0ad

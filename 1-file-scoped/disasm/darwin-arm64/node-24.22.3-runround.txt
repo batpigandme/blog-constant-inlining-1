@@ -1,0 +1,491 @@
+# Runtime: Node.js v24.22.3 (V8 TurboFan)
+# Date:    2026-12-29
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: node --print-opt-code --print-opt-code-filter=runRound benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+--- Raw source ---
+( round, iters, out ) {
+	// Use large starting values to test worst-case inputs.
+	// XOR with round so each round differs.
+	let a = 0xffffffff ^ round;
+	let b = 0xaaaaaaaa ^ round;
+
+	let acc = 0;
+	for ( let iter = 0; iter < iters; iter++ ) {
+		mulwide( a, b, out );
+		acc ^= out[ 0 ] ^ out[ 1 ]; // Consume the output so the engine cannot optimize away the mulwide call.
+		a--;
+		b--;
+	}
+	return acc;
+}
+
+
+--- Optimized code ---
+optimization_id = 5
+source_position = 55
+kind = TURBOFAN_JS
+name = runRound
+compiler = turbofan
+address = 0x370fbdd8d7a1
+
+Instructions (size = 928)
+0x1265c6ca0     0  a9bf7bfd       stp fp, lr, [sp, #-16]!
+0x1265c6ca4     4  910003fd       mov fp, sp
+0x1265c6ca8     8  a9be03ff       stp xzr, x0, [sp, #-32]!
+0x1265c6cac     c  a9016fe1       stp x1, cp, [sp, #16]
+0x1265c6cb0    10  d10103ff       sub sp, sp, #0x40 (64)
+0x1265c6cb4    14  f8520342       ldur x2, [x26, #-224]
+0x1265c6cb8    18  f90023fb       str cp, [sp, #64]
+0x1265c6cbc    1c  d10443e3       sub x3, sp, #0x110 (272)
+0x1265c6cc0    20  eb02007f       cmp x3, x2
+0x1265c6cc4    24  54000d49       b.ls #+0x1a8 (addr 0x1265c6e6c)
+0x1265c6cc8    28  f9403fe2       ldr x2, [sp, #120]
+0x1265c6ccc    2c  9360fc43       asr x3, x2, #32
+0x1265c6cd0    30  37000e62       tbnz w2, #0, #+0x1cc (addr 0x1265c6e9c)
+0x1265c6cd4    34  f94043e4       ldr x4, [sp, #128]
+0x1265c6cd8    38  f240009f       tst x4, #0x1
+0x1265c6cdc    3c  54001921       b.ne #+0x324 (addr 0x1265c7000)
+0x1265c6ce0    40  f100009f       cmp x4, #0x0 (0)
+0x1265c6ce4    44  5400018c       b.gt #+0x30 (addr 0x1265c6d14)
+0x1265c6ce8    48  d2800000       movz x0, #0x0
+0x1265c6cec    4c  f85e83a3       ldur x3, [fp, #-24]
+0x1265c6cf0    50  910003bf       mov sp, fp
+0x1265c6cf4    54  a8c17bfd       ldp fp, lr, [sp], #16
+0x1265c6cf8    58  f100107f       cmp x3, #0x4 (4)
+0x1265c6cfc    5c  5400004a       b.ge #+0x8 (addr 0x1265c6d04)
+0x1265c6d00    60  d2800083       movz x3, #0x4
+0x1265c6d04    64  91000470       add x16, x3, #0x1 (1)
+0x1265c6d08    68  927ffa10       and x16, x16, #0xfffffffffffffffe
+0x1265c6d0c    6c  8b306fff       add sp, sp, x16, lsl #3
+0x1265c6d10    70  d65f03c0       ret
+0x1265c6d14    74  58001565       ldr x5, pc+684 (addr 0x00000001265c6fc0)    ;; object: 0x02c4963b7c39 <Cell value= 0x02c4963b7e49 <JSFunction mulwide (sfi = 0x2c4963b79f1)>>
+0x1265c6d18    78  f84070a5       ldur x5, [x5, #7]
+0x1265c6d1c    7c  5201f066       eor w6, w3, #0xaaaaaaaa
+0x1265c6d20    80  2a2303e3       mvn w3, w3
+0x1265c6d24    84  f940d747       ldr x7, [x26, #424]
+0x1265c6d28    88  eb0700bf       cmp x5, x7
+0x1265c6d2c    8c  54001260       b.eq #+0x24c (addr 0x1265c6f78)
+0x1265c6d30    90  580014c7       ldr x7, pc+664 (addr 0x00000001265c6fc8)    ;; object: 0x02c4963b7e49 <JSFunction mulwide (sfi = 0x2c4963b79f1)>
+0x1265c6d34    94  eb0700bf       cmp x5, x7
+0x1265c6d38    98  54001661       b.ne #+0x2cc (addr 0x1265c7004)
+0x1265c6d3c    9c  12003cc5       and w5, w6, #0xffff
+0x1265c6d40    a0  12003c67       and w7, w3, #0xffff
+0x1265c6d44    a4  1b057ce8       mul w8, w7, w5
+0x1265c6d48    a8  53107c69       lsr w9, w3, #16
+0x1265c6d4c    ac  f94047ea       ldr x10, [sp, #136]
+0x1265c6d50    b0  f240015f       tst x10, #0x1
+0x1265c6d54    b4  540015a0       b.eq #+0x2b4 (addr 0x1265c7008)
+0x1265c6d58    b8  53107d08       lsr w8, w8, #16
+0x1265c6d5c    bc  f85ff14b       ldur x11, [x10, #-1]
+0x1265c6d60    c0  5800138c       ldr x12, pc+624 (addr 0x00000001265c6fd0)    ;; object: 0x3ee0cd5c25d1 <Map[104](UINT32ELEMENTS)>
+0x1265c6d64    c4  eb0c017f       cmp x11, x12
+0x1265c6d68    c8  54001521       b.ne #+0x2a4 (addr 0x1265c700c)
+0x1265c6d6c    cc  1b052125       madd w5, w9, w5, w8
+0x1265c6d70    d0  53107cc8       lsr w8, w6, #16
+0x1265c6d74    d4  f843f14b       ldur x11, [x10, #63]
+0x1265c6d78    d8  12003cac       and w12, w5, #0xffff
+0x1265c6d7c    dc  f844f14d       ldur x13, [x10, #79]
+0x1265c6d80    e0  1b0830e7       madd w7, w7, w8, w12
+0x1265c6d84    e4  53107ca5       lsr w5, w5, #16
+0x1265c6d88    e8  f844714c       ldur x12, [x10, #71]
+0x1265c6d8c    ec  1b081525       madd w5, w9, w8, w5
+0x1265c6d90    f0  b400140b       cbz x11, #+0x280 (addr 0x1265c7010)
+0x1265c6d94    f4  0b4740a5       add w5, w5, w7, lsr #16
+0x1265c6d98    f8  b82c69a5       str w5, [x13, x12]
+0x1265c6d9c    fc  f100057f       cmp x11, #0x1 (1)
+0x1265c6da0   100  540013a9       b.ls #+0x274 (addr 0x1265c7014)
+0x1265c6da4   104  1b067c65       mul w5, w3, w6
+0x1265c6da8   108  91001187       add x7, x12, #0x4 (4)
+0x1265c6dac   10c  b82769a5       str w5, [x13, x7]
+0x1265c6db0   110  b86c69a5       ldr w5, [x13, x12]
+0x1265c6db4   114  b86769a8       ldr w8, [x13, x7]
+0x1265c6db8   118  71000469       subs w9, w3, #0x1 (1)
+0x1265c6dbc   11c  540012e6       b.vs #+0x25c (addr 0x1265c7018)
+0x1265c6dc0   120  4a0800a5       eor w5, w5, w8
+0x1265c6dc4   124  710004c8       subs w8, w6, #0x1 (1)
+0x1265c6dc8   128  540012a6       b.vs #+0x254 (addr 0x1265c701c)
+0x1265c6dcc   12c  38531343       ldurb w3, [x26, #-207]
+0x1265c6dd0   130  35000743       cbnz w3, #+0xe8 (addr 0x1265c6eb8)
+0x1265c6dd4   134  d2800020       movz x0, #0x1
+0x1265c6dd8   138  14000004       b #+0x10 (addr 0x1265c6de8)
+0x1265c6ddc   13c  aa0603e0       mov x0, x6
+0x1265c6de0   140  aa0b03e9       mov x9, x11
+0x1265c6de4   144  aa0e03e8       mov x8, x14
+0x1265c6de8   148  9360fc83       asr x3, x4, #32
+0x1265c6dec   14c  6b03001f       cmp w0, w3
+0x1265c6df0   150  540003aa       b.ge #+0x74 (addr 0x1265c6e64)
+0x1265c6df4   154  12003d03       and w3, w8, #0xffff
+0x1265c6df8   158  12003d26       and w6, w9, #0xffff
+0x1265c6dfc   15c  1b037ccb       mul w11, w6, w3
+0x1265c6e00   160  53107d2e       lsr w14, w9, #16
+0x1265c6e04   164  53107d6b       lsr w11, w11, #16
+0x1265c6e08   168  1b032dc3       madd w3, w14, w3, w11
+0x1265c6e0c   16c  53107d0b       lsr w11, w8, #16
+0x1265c6e10   170  12003c6f       and w15, w3, #0xffff
+0x1265c6e14   174  1b0b3cc6       madd w6, w6, w11, w15
+0x1265c6e18   178  53107c63       lsr w3, w3, #16
+0x1265c6e1c   17c  1b0b0dc3       madd w3, w14, w11, w3
+0x1265c6e20   180  0b464063       add w3, w3, w6, lsr #16
+0x1265c6e24   184  b82c69a3       str w3, [x13, x12]
+0x1265c6e28   188  1b087d23       mul w3, w9, w8
+0x1265c6e2c   18c  b82769a3       str w3, [x13, x7]
+0x1265c6e30   190  b86c69a3       ldr w3, [x13, x12]
+0x1265c6e34   194  b86769a6       ldr w6, [x13, x7]
+0x1265c6e38   198  7100052b       subs w11, w9, #0x1 (1)
+0x1265c6e3c   19c  54000f26       b.vs #+0x1e4 (addr 0x1265c7020)
+0x1265c6e40   1a0  7100050e       subs w14, w8, #0x1 (1)
+0x1265c6e44   1a4  54000f06       b.vs #+0x1e0 (addr 0x1265c7024)
+0x1265c6e48   1a8  4a060063       eor w3, w3, w6
+0x1265c6e4c   1ac  31000406       adds w6, w0, #0x1 (1)
+0x1265c6e50   1b0  54000ec6       b.vs #+0x1d8 (addr 0x1265c7028)
+0x1265c6e54   1b4  4a0300a5       eor w5, w5, w3
+0x1265c6e58   1b8  38531343       ldurb w3, [x26, #-207]
+0x1265c6e5c   1bc  34fffc03       cbz w3, #-0x80 (addr 0x1265c6ddc)
+0x1265c6e60   1c0  1400002d       b #+0xb4 (addr 0x1265c6f14)
+0x1265c6e64   1c4  d3607ca0       lsl x0, x5, #32
+0x1265c6e68   1c8  17ffffa1       b #-0x17c (addr 0x1265c6cec)
+0x1265c6e6c   1cc  d2c02202       movz x2, #0x11000000000
+0x1265c6e70   1d0  d10043ff       sub sp, sp, #0x10 (16)
+0x1265c6e74   1d4  f90007ff       str xzr, [sp, #8]
+0x1265c6e78   1d8  f90003e2       str x2, [sp]
+0x1265c6e7c   1dc  d29b3601       movz x1, #0xd9b0
+0x1265c6e80   1e0  f2a06041       movk x1, #0x302, lsl #16
+0x1265c6e84   1e4  f2c00021       movk x1, #0x1, lsl #32
+0x1265c6e88   1e8  d2800020       movz x0, #0x1
+0x1265c6e8c   1ec  58000a7b       ldr cp, pc+332 (addr 0x00000001265c6fd8)    ;; object: 0x3ee0cd5c0109 <NativeContext[302]>
+0x1265c6e90   1f0  58000ad0       ldr x16, pc+344 (addr 0x00000001265c6fe8)
+0x1265c6e94   1f4  d63f0200       blr x16
+0x1265c6e98   1f8  17ffff8c       b #-0x1d0 (addr 0x1265c6cc8)
+0x1265c6e9c   1fc  f85ff043       ldur x3, [x2, #-1]
+0x1265c6ea0   200  f9412744       ldr x4, [x26, #584]
+0x1265c6ea4   204  eb04007f       cmp x3, x4
+0x1265c6ea8   208  54000c21       b.ne #+0x184 (addr 0x1265c702c)
+0x1265c6eac   20c  fc407040       ldur d0, [x2, #7]
+0x1265c6eb0   210  1e7e0003       fjcvtzs w3, d0
+0x1265c6eb4   214  17ffff88       b #-0x1e0 (addr 0x1265c6cd4)
+0x1265c6eb8   218  5800091b       ldr cp, pc+288 (addr 0x00000001265c6fd8)    ;; object: 0x3ee0cd5c0109 <NativeContext[302]>
+0x1265c6ebc   21c  d29b0381       movz x1, #0xd81c
+0x1265c6ec0   220  f2a06041       movk x1, #0x302, lsl #16
+0x1265c6ec4   224  f2c00021       movk x1, #0x1, lsl #32
+0x1265c6ec8   228  d2800000       movz x0, #0x0
+0x1265c6ecc   22c  f90007e7       str x7, [sp, #8]
+0x1265c6ed0   230  f90003ed       str x13, [sp]
+0x1265c6ed4   234  f9000bec       str x12, [sp, #16]
+0x1265c6ed8   238  f90013e5       str x5, [sp, #32]
+0x1265c6edc   23c  f9000fe8       str x8, [sp, #24]
+0x1265c6ee0   240  f90017e9       str x9, [sp, #40]
+0x1265c6ee4   244  58000830       ldr x16, pc+260 (addr 0x00000001265c6fe8)
+0x1265c6ee8   248  d63f0200       blr x16
+0x1265c6eec   24c  f9403fe2       ldr x2, [sp, #120]
+0x1265c6ef0   250  f94043e4       ldr x4, [sp, #128]
+0x1265c6ef4   254  f94047ea       ldr x10, [sp, #136]
+0x1265c6ef8   258  f94017e9       ldr x9, [sp, #40]
+0x1265c6efc   25c  f94007e7       ldr x7, [sp, #8]
+0x1265c6f00   260  f94003ed       ldr x13, [sp]
+0x1265c6f04   264  f9400bec       ldr x12, [sp, #16]
+0x1265c6f08   268  f94013e5       ldr x5, [sp, #32]
+0x1265c6f0c   26c  f9400fe8       ldr x8, [sp, #24]
+0x1265c6f10   270  17ffffb1       b #-0x13c (addr 0x1265c6dd4)
+0x1265c6f14   274  f90013e5       str x5, [sp, #32]
+0x1265c6f18   278  f9001fe6       str x6, [sp, #56]
+0x1265c6f1c   27c  f9001bee       str x14, [sp, #48]
+0x1265c6f20   280  f90017eb       str x11, [sp, #40]
+0x1265c6f24   284  f90007e7       str x7, [sp, #8]
+0x1265c6f28   288  f90003ed       str x13, [sp]
+0x1265c6f2c   28c  f9000bec       str x12, [sp, #16]
+0x1265c6f30   290  d29b0381       movz x1, #0xd81c
+0x1265c6f34   294  f2a06041       movk x1, #0x302, lsl #16
+0x1265c6f38   298  f2c00021       movk x1, #0x1, lsl #32
+0x1265c6f3c   29c  d2800000       movz x0, #0x0
+0x1265c6f40   2a0  580004db       ldr cp, pc+152 (addr 0x00000001265c6fd8)    ;; object: 0x3ee0cd5c0109 <NativeContext[302]>
+0x1265c6f44   2a4  58000530       ldr x16, pc+164 (addr 0x00000001265c6fe8)
+0x1265c6f48   2a8  d63f0200       blr x16
+0x1265c6f4c   2ac  f9403fe2       ldr x2, [sp, #120]
+0x1265c6f50   2b0  f94043e4       ldr x4, [sp, #128]
+0x1265c6f54   2b4  f94047ea       ldr x10, [sp, #136]
+0x1265c6f58   2b8  f94013e5       ldr x5, [sp, #32]
+0x1265c6f5c   2bc  f9401fe6       ldr x6, [sp, #56]
+0x1265c6f60   2c0  f9401bee       ldr x14, [sp, #48]
+0x1265c6f64   2c4  f94017eb       ldr x11, [sp, #40]
+0x1265c6f68   2c8  f94007e7       ldr x7, [sp, #8]
+0x1265c6f6c   2cc  f94003ed       ldr x13, [sp]
+0x1265c6f70   2d0  f9400bec       ldr x12, [sp, #16]
+0x1265c6f74   2d4  17ffff9a       b #-0x198 (addr 0x1265c6ddc)
+0x1265c6f78   2d8  d10043ff       sub sp, sp, #0x10 (16)
+0x1265c6f7c   2dc  f90007ff       str xzr, [sp, #8]
+0x1265c6f80   2e0  58000307       ldr x7, pc+96 (addr 0x00000001265c6fe0)    ;; object: 0x02c4963b5e19 <String[7]: #mulwide>
+0x1265c6f84   2e4  f90003e7       str x7, [sp]
+0x1265c6f88   2e8  f90027e3       str x3, [sp, #72]
+0x1265c6f8c   2ec  f90023e6       str x6, [sp, #64]
+0x1265c6f90   2f0  f9001fe5       str x5, [sp, #56]
+0x1265c6f94   2f4  d2998581       movz x1, #0xcc2c
+0x1265c6f98   2f8  f2a06041       movk x1, #0x302, lsl #16
+0x1265c6f9c   2fc  f2c00021       movk x1, #0x1, lsl #32
+0x1265c6fa0   300  d2800020       movz x0, #0x1
+0x1265c6fa4   304  580001bb       ldr cp, pc+52 (addr 0x00000001265c6fd8)    ;; object: 0x3ee0cd5c0109 <NativeContext[302]>
+0x1265c6fa8   308  58000210       ldr x16, pc+64 (addr 0x00000001265c6fe8)
+0x1265c6fac   30c  d63f0200       blr x16
+0x1265c6fb0   310  d4200000       brk #0x0
+0x1265c6fb4   314  d503201f       nop
+0x1265c6fb8   318  580001bf       constant pool begin (num_const = 13)    ;; constant pool
+0x1265c6fbc   31c  d63f03e0       constant
+0x1265c6fc0   320  963b7c39       constant
+0x1265c6fc4   324  000002c4       constant
+0x1265c6fc8   328  963b7e49       constant
+0x1265c6fcc   32c  000002c4       constant
+0x1265c6fd0   330  cd5c25d1       constant
+0x1265c6fd4   334  00003ee0       constant
+0x1265c6fd8   338  cd5c0109       constant
+0x1265c6fdc   33c  00003ee0       constant
+0x1265c6fe0   340  963b5e19       constant
+0x1265c6fe4   344  000002c4       constant
+0x1265c6fe8   348  036961e0       constant
+0x1265c6fec   34c  00000001       constant
+0x1265c6ff0   350  f8558350       ldur x16, [x26, #-168]
+0x1265c6ff4   354  d61f0200       br x16
+0x1265c6ff8   358  f8560350       ldur x16, [x26, #-160]
+0x1265c6ffc   35c  d61f0200       br x16
+0x1265c7000   360  97fffffc       bl #-0x10 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '115'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'not a Smi'
+                                                             ;; debug: deopt index 0
+0x1265c7004   364  97fffffb       bl #-0x14 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '12b'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'wrong call target'
+                                                             ;; debug: deopt index 1
+0x1265c7008   368  97fffffa       bl #-0x18 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '295'
+                                                             ;; debug: deopt position, inlining id '0'
+                                                             ;; debug: deopt reason 'Smi'
+                                                             ;; debug: deopt index 2
+0x1265c700c   36c  97fffff9       bl #-0x1c (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '295'
+                                                             ;; debug: deopt position, inlining id '0'
+                                                             ;; debug: deopt reason 'wrong map'
+                                                             ;; debug: deopt index 3
+0x1265c7010   370  97fffff8       bl #-0x20 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '295'
+                                                             ;; debug: deopt position, inlining id '0'
+                                                             ;; debug: deopt reason 'out of bounds'
+                                                             ;; debug: deopt index 4
+0x1265c7014   374  97fffff7       bl #-0x24 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '2ba'
+                                                             ;; debug: deopt position, inlining id '0'
+                                                             ;; debug: deopt reason 'out of bounds'
+                                                             ;; debug: deopt index 5
+0x1265c7018   378  97fffff6       bl #-0x28 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '1ac'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'overflow'
+                                                             ;; debug: deopt index 6
+0x1265c701c   37c  97fffff5       bl #-0x2c (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '1b3'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'overflow'
+                                                             ;; debug: deopt index 7
+0x1265c7020   380  97fffff4       bl #-0x30 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '1ac'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'overflow'
+                                                             ;; debug: deopt index 8
+0x1265c7024   384  97fffff3       bl #-0x34 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '1b3'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'overflow'
+                                                             ;; debug: deopt index 9
+0x1265c7028   388  97fffff2       bl #-0x38 (addr 0x1265c6ff0)    ;; debug: deopt position, script offset '122'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'overflow'
+                                                             ;; debug: deopt index a
+0x1265c702c   38c  97fffff1       bl #-0x3c (addr 0x1265c6ff0)    ;; debug: deopt position, script offset 'c6'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason 'not a heap number'
+                                                             ;; debug: deopt index b
+0x1265c7030   390  97fffff2       bl #-0x38 (addr 0x1265c6ff8)    ;; debug: deopt position, script offset '37'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason '(unknown)'
+                                                             ;; debug: deopt index c
+0x1265c7034   394  97fffff1       bl #-0x3c (addr 0x1265c6ff8)    ;; debug: deopt position, script offset 'fc'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason '(unknown)'
+                                                             ;; debug: deopt index d
+0x1265c7038   398  97fffff0       bl #-0x40 (addr 0x1265c6ff8)    ;; debug: deopt position, script offset 'fc'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason '(unknown)'
+                                                             ;; debug: deopt index e
+0x1265c703c   39c  97ffffef       bl #-0x44 (addr 0x1265c6ff8)    ;; debug: deopt position, script offset '12b'
+                                                             ;; debug: deopt position, inlining id 'ffffffff'
+                                                             ;; debug: deopt reason '(unknown)'
+                                                             ;; debug: deopt index f
+
+Source positions:
+ pc offset  position
+        14        55
+        28       198
+        34       277
+        48       455
+        74       299
+        7c       227
+        80       198
+        84       299
+        9c       493
+        a0       447
+        a4       520
+        a8       425
+        ac       661
+        b8       526
+        bc       661
+        cc       555
+        d0       471
+        d4       661
+        d8       606
+        dc       661
+        e0       638
+        e4       583
+        e8       661
+        ec       672
+        f0       661
+        f4       677
+        f8       661
+        fc       698
+       104       705
+       108       698
+       110       333
+       114       344
+       118       428
+       120       339
+       124       435
+       12c       252
+       134       277
+       13c       252
+       148       277
+       154       493
+       158       447
+       15c       520
+       160       425
+       164       526
+       168       555
+       16c       471
+       170       606
+       174       638
+       178       583
+       17c       672
+       180       677
+       184       661
+       188       705
+       18c       698
+       190       333
+       194       344
+       198       428
+       1a0       435
+       1a8       339
+       1ac       290
+       1b4       339
+       1b8       252
+       1c4       455
+       1cc        55
+       1fc       198
+       218       252
+       2d8       299
+
+Inlined functions (count = 1)
+ 0x02c4963b79f1 <SharedFunctionInfo mulwide>
+
+Deoptimization Input Data (deopt points = 16)
+ index  bytecode-offset    pc
+     0                5    NA 
+     1                5    NA 
+     2                2    NA 
+     3                2    NA 
+     4                2    NA 
+     5              118    NA 
+     6               50    NA 
+     7               50    NA 
+     8               50    NA 
+     9               50    NA 
+    10               50    NA 
+    11                5    NA 
+    12               -1   1f8 
+    13               84   24c 
+    14               84   2ac 
+    15               32   310 
+
+Safepoints (stack slots = 14, entries = 4, byte size = 40)
+0x1265c6e98    1f8  slots (sp->fp): 00000000100000  deopt     12 trampoline:    390
+0x1265c6eec    24c  slots (sp->fp): 10000000100000  deopt     13 trampoline:    394
+0x1265c6f4c    2ac  slots (sp->fp): 10000000100000  deopt     14 trampoline:    398
+0x1265c6fb0    310  slots (sp->fp): 00000100100000  deopt     15 trampoline:    39c
+
+RelocInfo (size = 163)
+0x1265c6d14  full embedded object  (0x02c4963b7c39 <Cell value= 0x02c4963b7e49 <JSFunction mulwide (sfi = 0x2c4963b79f1)>>)
+0x1265c6d30  full embedded object  (0x02c4963b7e49 <JSFunction mulwide (sfi = 0x2c4963b79f1)>)
+0x1265c6d60  full embedded object  (0x3ee0cd5c25d1 <Map[68](UINT32ELEMENTS)>)
+0x1265c6e8c  full embedded object  (0x3ee0cd5c0109 <NativeContext[12e]>)
+0x1265c6f80  full embedded object  (0x02c4963b5e19 <String[7]: #mulwide>)
+0x1265c6fb8  constant pool (size 38)
+0x1265c7000  deopt script offset  (115)
+0x1265c7000  deopt inlining id  (ffffffffffffffff)
+0x1265c7000  deopt reason  (not a Smi)
+0x1265c7000  deopt index
+0x1265c7004  deopt script offset  (12b)
+0x1265c7004  deopt inlining id  (ffffffffffffffff)
+0x1265c7004  deopt reason  (wrong call target)
+0x1265c7004  deopt index
+0x1265c7008  deopt script offset  (295)
+0x1265c7008  deopt inlining id  (0)
+0x1265c7008  deopt reason  (Smi)
+0x1265c7008  deopt index
+0x1265c700c  deopt script offset  (295)
+0x1265c700c  deopt inlining id  (0)
+0x1265c700c  deopt reason  (wrong map)
+0x1265c700c  deopt index
+0x1265c7010  deopt script offset  (295)
+0x1265c7010  deopt inlining id  (0)
+0x1265c7010  deopt reason  (out of bounds)
+0x1265c7010  deopt index
+0x1265c7014  deopt script offset  (2ba)
+0x1265c7014  deopt inlining id  (0)
+0x1265c7014  deopt reason  (out of bounds)
+0x1265c7014  deopt index
+0x1265c7018  deopt script offset  (1ac)
+0x1265c7018  deopt inlining id  (ffffffffffffffff)
+0x1265c7018  deopt reason  (overflow)
+0x1265c7018  deopt index
+0x1265c701c  deopt script offset  (1b3)
+0x1265c701c  deopt inlining id  (ffffffffffffffff)
+0x1265c701c  deopt reason  (overflow)
+0x1265c701c  deopt index
+0x1265c7020  deopt script offset  (1ac)
+0x1265c7020  deopt inlining id  (ffffffffffffffff)
+0x1265c7020  deopt reason  (overflow)
+0x1265c7020  deopt index
+0x1265c7024  deopt script offset  (1b3)
+0x1265c7024  deopt inlining id  (ffffffffffffffff)
+0x1265c7024  deopt reason  (overflow)
+0x1265c7024  deopt index
+0x1265c7028  deopt script offset  (122)
+0x1265c7028  deopt inlining id  (ffffffffffffffff)
+0x1265c7028  deopt reason  (overflow)
+0x1265c7028  deopt index
+0x1265c702c  deopt script offset  (c6)
+0x1265c702c  deopt inlining id  (ffffffffffffffff)
+0x1265c702c  deopt reason  (not a heap number)
+0x1265c702c  deopt index
+0x1265c7030  deopt script offset  (37)
+0x1265c7030  deopt inlining id  (ffffffffffffffff)
+0x1265c7030  deopt reason  ((unknown))
+0x1265c7030  deopt index
+0x1265c7034  deopt script offset  (fc)
+0x1265c7034  deopt inlining id  (ffffffffffffffff)
+0x1265c7034  deopt reason  ((unknown))
+0x1265c7034  deopt index
+0x1265c7038  deopt script offset  (fc)
+0x1265c7038  deopt inlining id  (ffffffffffffffff)
+0x1265c7038  deopt reason  ((unknown))
+0x1265c7038  deopt index
+0x1265c703c  deopt script offset  (12b)
+0x1265c703c  deopt inlining id  (ffffffffffffffff)
+0x1265c703c  deopt reason  ((unknown))
+0x1265c703c  deopt index
+
+--- End code ---
+Best:     1.45 ns/iter (691.52 M iter/s)
+Median:   1.45 ns/iter (688.92 M iter/s)
+Checksum: f04cd0ad
