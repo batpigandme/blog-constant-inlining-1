@@ -48,7 +48,6 @@ Or regenerate everything from the repo root with `../run.sh`.
 - [node-24.24.0-runround.txt](./disasm/linux-x64/node-24.24.0-runround.txt) — `1060` bytes
 - [node-26.15.1-mulwide.txt](./disasm/linux-x64/node-26.15.1-mulwide.txt) — `480` bytes
 - [node-26.15.1-runround.txt](./disasm/linux-x64/node-26.15.1-runround.txt) — `1056` bytes
-- [v8-16.2.97-mulwide.txt](./disasm/linux-x64/v8-16.2.97-mulwide.txt) — see file
 
 ### `darwin-arm64`
 - [node-24.22.3-mulwide.txt](./disasm/darwin-arm64/node-24.22.3-mulwide.txt) — `396` bytes
