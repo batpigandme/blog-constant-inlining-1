@@ -7,11 +7,12 @@
 * spell on the machine doesn't land on one engine. The shuffle is seeded, so the
 * order is the same every time. The default is 5 passes.
 *
-* Engines are found where ../run.sh finds them: Node.js under nvm, V8 and
-* SpiderMonkey under jsvu, and Bun through `bun x`. Each one's version is checked
-* first, and a missing or wrong version stops the run. So does a wrong checksum.
+* Engines are found where ../run.sh finds them: Node.js via fnm, nvm, or PATH;
+* V8 and SpiderMonkey under jsvu; and Bun through `bun x`. Each one's version is
+* checked first, and a missing or wrong version stops the run. So does a wrong checksum.
 */
 import { spawnSync } from 'node:child_process';
+import { accessSync, constants } from 'node:fs';
 import { homedir, arch, cpus, platform, release } from 'node:os';
 import { join } from 'node:path';
 
@@ -22,15 +23,45 @@ const CHECKSUM = 'f04cd0ad';
 const PASSES = Number( process.argv[ 2 ] || 5 );
 const VARIANTS = [ '0-hardcoded', '1-file-scoped', '2-imported-esm', '3-imported-cjs', '4-aliased-esm' ];
 
+function isExecutable( path ) {
+	try {
+		accessSync( path, constants.X_OK );
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+function resolveNode( v ) {
+	const target = `v${v}`;
+	const fnmList = spawnSync( 'fnm', [ 'list' ], { encoding: 'utf8' } );
+	if ( !fnmList.error && fnmList.status === 0 ) {
+		const hasVer = fnmList.stdout.split( /\r?\n/ ).some( ( line ) => line.trim().split( /\s+/ ).includes( target ) );
+		if ( hasVer ) {
+			return [ 'fnm', 'exec', `--using=${target}`, 'node' ];
+		}
+	}
+	const nvmBin = join( NVM, target, 'bin', 'node' );
+	if ( isExecutable( nvmBin ) ) {
+		return [ nvmBin ];
+	}
+	const sys = spawnSync( 'node', [ '--version' ], { encoding: 'utf8' } );
+	if ( !sys.error && sys.status === 0 && sys.stdout.trim() === target ) {
+		return [ 'node' ];
+	}
+	return [ nvmBin ];
+}
+
 const ENGINES = [];
 for ( const v of [ '18.20.8', '24.24.0', '26.15.1' ] ) {
-	ENGINES.push( { name: `node-${v}`, version: v, cmd: [ join( NVM, `v${v}`, 'bin', 'node' ) ], ask: [ '--version' ], cjs: true } );
+	ENGINES.push( { name: `node-${v}`, version: v, cmd: resolveNode( v ), ask: [ '--version' ], cjs: true } );
 }
 for ( const v of [ '1.3.14', '1.4.5', '1.5.0' ] ) {
 	ENGINES.push( { name: `bun-${v}`, version: v, cmd: [ 'bun', 'x', `bun@${v}` ], ask: [ '--version' ], cjs: true } );
 }
+const v8Bin = isExecutable( join( JSVU, 'v8-16.2.97' ) ) ? join( JSVU, 'v8-16.2.97' ) : join( JSVU, 'v8' );
 for ( const flags of [ [], [ '--no-turbolev' ] ] ) {
-	ENGINES.push( { name: [ 'v8-16.2.97', ...flags ].join( ' ' ), version: '16.2.97', cmd: [ join( JSVU, 'v8-16.2.97' ), ...flags, '--module' ], ask: [ '-e', 'print(version())' ] } );
+	ENGINES.push( { name: [ 'v8-16.2.97', ...flags ].join( ' ' ), version: '16.2.97', cmd: [ v8Bin, ...flags, '--module' ], ask: [ '-e', 'print(version())' ] } );
 }
 for ( const v of [ '161.0.1', '162.0' ] ) {
 	for ( const flags of [ [], [ '--small-function-length=300' ] ] ) {
@@ -71,7 +102,7 @@ console.log( `# ${PASSES} processes per cell, shuffled within each pass` );
 const cells = [];
 for ( const e of ENGINES ) {
 	// Ask with the same command that gets timed, less its benchmark flags:
-	const base = e.cmd.filter( ( x ) => !x.startsWith( '--' ) );
+	const base = e.cmd.filter( ( x ) => !x.startsWith( '--' ) || x.startsWith( '--using=' ) );
 	const words = run( base, e.ask ).trim().split( /\s+/ );
 	const found = words[ words.length - 1 ].replace( /^(v|JavaScript-C)/, '' );
 	if ( found !== e.version ) {

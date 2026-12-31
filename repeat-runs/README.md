@@ -41,7 +41,7 @@ Ratios use the same baselines as the [top-level README](../README.md): `1-file-s
 | File | What it is |
 | --- | --- |
 | [`2026-12-30-macos-arm64-repeat-runs.results.txt`](./2026-12-30-macos-arm64-repeat-runs.results.txt) | Every process's `Best`, with the median, minimum, and maximum for each cell. |
-| [`repeat.mjs`](./repeat.mjs) | The script. It needs the engines `run.sh` needs, with Node.js installed through `nvm`. |
+| [`repeat.mjs`](./repeat.mjs) | The script. It needs the same engines as `run.sh`, resolving Node.js via `fnm`, `nvm`, or `PATH`. |
 
 To run it again, from the repository root:
 
