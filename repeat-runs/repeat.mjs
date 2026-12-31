@@ -119,13 +119,16 @@ console.log( `# versions checked: ${ENGINES.length} of ${ENGINES.length}` );
 for ( let p = 0; p < PASSES; p++ ) {
 	const order = cells.slice();
 	shuffle( order, rng( p ) );
-	for ( const c of order ) {
+	for ( let i = 0; i < order.length; i++ ) {
+		const c = order[ i ];
 		const file = join( c.variant, ( c.variant === '3-imported-cjs' ) ? 'benchmark.cjs' : 'benchmark.mjs' );
 		const out = run( c.engine.cmd, [ file ] );
 		if ( !out.includes( `Checksum: ${CHECKSUM}` ) ) {
 			fail( `${c.engine.name} ${c.variant}: wrong or missing checksum` );
 		}
-		c.best.push( Number( /Best:\s+([\d.]+)/.exec( out )[ 1 ] ) );
+		const best = Number( /Best:\s+([\d.]+)/.exec( out )[ 1 ] );
+		c.best.push( best );
+		console.error( `[pass ${p + 1}/${PASSES}] (${i + 1}/${order.length}) ${c.engine.name} ${c.variant}: ${best.toFixed( 2 )} ns` );
 	}
 }
 
