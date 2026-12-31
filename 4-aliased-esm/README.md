@@ -29,19 +29,29 @@ Or regenerate everything from the repo root with `../run.sh`.
 | [SpiderMonkey `162.0` (default)](./results/linux-x64/spidermonkey-162.0.txt) | `58.42 ns (17.12 M iter/s)` | `67.66 ns (14.78 M iter/s)` |
 | [SpiderMonkey `162.0` (`--small-function-length=300`)](./results/linux-x64/spidermonkey-162.0.txt) | `38.45 ns (26.01 M iter/s)` | `40.82 ns (24.50 M iter/s)` |
 
-## Results — `darwin-arm64` (Apple M1 Pro, unpinned, `Checksum: f04cd0ad`)
+## Results — `darwin-arm64` (Apple M1 Pro, AC power, unpinned, `Checksum: f04cd0ad`)
 
 | Runtime | Best | Median |
 | :--- | ---: | ---: |
+| [Node.js `18.20.8`](./results/darwin-arm64/node-18.20.8.txt) | `1.63 ns (614.03 M iter/s)` | `1.64 ns (609.88 M iter/s)` |
 | [Node.js `24.22.3`](./results/darwin-arm64/node-24.22.3.txt) | `1.44 ns (692.16 M iter/s)` | `1.45 ns (688.63 M iter/s)` |
-| [Bun `1.3.14`](./results/darwin-arm64/bun-1.3.14.txt) | `5.00 ns (200.18 M iter/s)` | `5.02 ns (199.02 M iter/s)` |
+| [Node.js `24.24.0`](./results/darwin-arm64/node-24.24.0.txt) | `1.44 ns (692.20 M iter/s)` | `1.45 ns (690.45 M iter/s)` |
+| [Node.js `26.15.1`](./results/darwin-arm64/node-26.15.1.txt) | `1.57 ns (638.50 M iter/s)` | `1.57 ns (638.06 M iter/s)` |
+| [V8 `16.2.97` (`jsvu`*)](./results/darwin-arm64/v8-16.2.97.txt) | `3.28 ns (304.88 M iter/s)` | `3.29 ns (303.95 M iter/s)` |
+| [Bun `1.3.14`](./results/darwin-arm64/bun-1.3.14.txt) | `5.00 ns (200.18 M iter/s)` | `5.02 ns (199.26 M iter/s)` |
+| [Bun `1.4.5`](./results/darwin-arm64/bun-1.4.5.txt) | `1.84 ns (544.02 M iter/s)` | `1.84 ns (542.12 M iter/s)` |
+| [Bun `1.5.0`](./results/darwin-arm64/bun-1.5.0.txt) | `1.84 ns (543.90 M iter/s)` | `1.84 ns (543.72 M iter/s)` |
+| [SpiderMonkey `161.0.1` (default)](./results/darwin-arm64/spidermonkey-161.0.1.txt) | `8.99 ns (111.29 M iter/s)` | `9.03 ns (110.76 M iter/s)` |
+| [SpiderMonkey `161.0.1` (`--small-function-length=300`)](./results/darwin-arm64/spidermonkey-161.0.1.txt) | `4.62 ns (216.35 M iter/s)` | `4.65 ns (214.97 M iter/s)` |
+| [SpiderMonkey `162.0` (default)](./results/darwin-arm64/spidermonkey-162.0.txt) | `7.17 ns (139.40 M iter/s)` | `7.22 ns (138.58 M iter/s)` |
+| [SpiderMonkey `162.0` (`--small-function-length=300`)](./results/darwin-arm64/spidermonkey-162.0.txt) | `3.39 ns (295.19 M iter/s)` | `3.70 ns (270.58 M iter/s)` |
 
 ## Disassembly
 
 ### `linux-x64`
-- [bun-1.3.14-ftl.txt](./disasm/linux-x64/bun-1.3.14-ftl.txt) — `runRound` bytecode `112` (x86-64 asm), `mulwide` bytecode `282` (asm span `671` B)
-- [bun-1.4.5-ftl.txt](./disasm/linux-x64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, no asm)
-- [bun-1.5.0-ftl.txt](./disasm/linux-x64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, no asm)
+- [bun-1.3.14-ftl.txt](./disasm/linux-x64/bun-1.3.14-ftl.txt) — `runRound` bytecode `112` (x86-64 asm), `mulwide` bytecode `282` (asm span `671` B, not inlined)
+- [bun-1.4.5-ftl.txt](./disasm/linux-x64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
+- [bun-1.5.0-ftl.txt](./disasm/linux-x64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (DFG/B3/Air IR only, inlined, `useConcurrentJIT=false`)
 - [node-18.20.8-mulwide.txt](./disasm/linux-x64/node-18.20.8-mulwide.txt) — `524` bytes
 - [node-18.20.8-runround.txt](./disasm/linux-x64/node-18.20.8-runround.txt) — `1068` bytes
 - [node-24.24.0-mulwide.txt](./disasm/linux-x64/node-24.24.0-mulwide.txt) — `480` bytes
@@ -50,7 +60,16 @@ Or regenerate everything from the repo root with `../run.sh`.
 - [node-26.15.1-runround.txt](./disasm/linux-x64/node-26.15.1-runround.txt) — `1056` bytes
 
 ### `darwin-arm64`
+- [bun-1.3.14-ftl.txt](./disasm/darwin-arm64/bun-1.3.14-ftl.txt) — `mulwide` bytecode `282`, `runRound` bytecode `112` (arm64 asm, not inlined)
+- [bun-1.4.5-ftl.txt](./disasm/darwin-arm64/bun-1.4.5-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
+- [bun-1.5.0-ftl.txt](./disasm/darwin-arm64/bun-1.5.0-ftl.txt) — `mulwide` bytecode `292`, `runRound` bytecode `112` (IR only, non-inlined `DirectCall`†)
+- [node-18.20.8-mulwide.txt](./disasm/darwin-arm64/node-18.20.8-mulwide.txt) — `472` bytes
+- [node-18.20.8-runround.txt](./disasm/darwin-arm64/node-18.20.8-runround.txt) — `1028` bytes
 - [node-24.22.3-mulwide.txt](./disasm/darwin-arm64/node-24.22.3-mulwide.txt) — `396` bytes
 - [node-24.22.3-runround.txt](./disasm/darwin-arm64/node-24.22.3-runround.txt) — `928` bytes
+- [node-24.24.0-mulwide.txt](./disasm/darwin-arm64/node-24.24.0-mulwide.txt) — `396` bytes
+- [node-24.24.0-runround.txt](./disasm/darwin-arm64/node-24.24.0-runround.txt) — `928` bytes
+- [node-26.15.1-mulwide.txt](./disasm/darwin-arm64/node-26.15.1-mulwide.txt) — `404` bytes
+- [node-26.15.1-runround.txt](./disasm/darwin-arm64/node-26.15.1-runround.txt) — `928` bytes
 
-<sub>*`jsvu`'s standalone V8 `16.2.97` build enables Turbolev by default (slower overall on this kernel, masking the import cliff; `--no-turbolev` reproduces the same ~1.8× cliff) and is compiled without `--print-opt-code`.</sub>
+<sub>*`jsvu`'s standalone V8 `16.2.97` build enables Turbolev by default (slower overall on this kernel, masking the import cliff; `--no-turbolev` reproduces the same ~1.8× cliff) and is compiled without `--print-opt-code`.<br>†Captured before `run.sh` disabled concurrent JIT for Bun disassembly (`4.30–4.42 ns` vs `1.84 ns` timed).</sub>
