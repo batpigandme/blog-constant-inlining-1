@@ -1,0 +1,23 @@
+# Runtime: SpiderMonkey 161.0.1 (jsvu)
+# Date:    2026-12-30
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: spidermonkey-161.0.1 --module benchmark.mjs
+
+# --- Default flags (mulwide not inlined into runRound) ---
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     9.00 ns/iter (111.14 M iter/s)
+Median:   9.03 ns/iter (110.79 M iter/s)
+Checksum: f04cd0ad
+
+# --- With --small-function-length=300 (mulwide inlined into runRound) ---
+# Command: spidermonkey-161.0.1 --small-function-length=300 --module benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     4.62 ns/iter (216.35 M iter/s)
+Median:   4.65 ns/iter (215.14 M iter/s)
+Checksum: f04cd0ad

@@ -1,0 +1,12 @@
+# Runtime: V8 16.2.97 (jsvu d8)
+# Date:    2026-12-30
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: v8 --module benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     3.28 ns/iter (304.88 M iter/s)
+Median:   3.29 ns/iter (303.77 M iter/s)
+Checksum: f04cd0ad

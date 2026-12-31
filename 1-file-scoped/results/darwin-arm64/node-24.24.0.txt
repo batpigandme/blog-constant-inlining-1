@@ -1,0 +1,12 @@
+# Runtime: Node.js v24.24.0 (V8 13.6.233.17-node.66)
+# Date:    2026-12-30
+# OS:      macOS 26.7.3
+# Arch:    arm64
+# CPU:     Apple M1 Pro (AC power, unpinned)
+# Command: node benchmark.mjs
+
+## Benchmarking mulwide (File-scoped constant)
+
+Best:     1.44 ns/iter (692.36 M iter/s)
+Median:   1.45 ns/iter (691.05 M iter/s)
+Checksum: f04cd0ad
